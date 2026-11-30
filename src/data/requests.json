@@ -1,0 +1,57 @@
+[
+  {
+    "ref_id": "BAMS-2026-1042",
+    "category": "facility_management",
+    "description": "Maintenance complète de 4 climatiseurs, vérification du groupe électrogène et nettoyage du réservoir d'eau pour villa résidentielle.",
+    "urgency": "urgent",
+    "location": "cotonou",
+    "client_name": "Jean-Luc H.",
+    "client_phone": "+229 97 12 34 56",
+    "client_email": "jeanluc.h@example.com",
+    "preferred_contact": "whatsapp",
+    "status": "in_progress",
+    "created_at": "2026-11-29T22:16:12.279Z",
+    "admin_notes": "Technicien électricien dépêché sur place pour diagnostic."
+  },
+  {
+    "ref_id": "BAMS-2026-1038",
+    "category": "conciergerie",
+    "description": "Besoin d'un relais de confiance pour retrait de documents notariés à Cotonou et expédition sécurisée vers la France.",
+    "urgency": "standard",
+    "location": "diaspora",
+    "client_name": "Aminata D.",
+    "client_phone": "+33 6 12 34 56 78",
+    "client_email": "aminata.diaspora@gmail.com",
+    "preferred_contact": "whatsapp",
+    "status": "pending",
+    "created_at": "2026-11-29T18:16:12.279Z",
+    "admin_notes": "Dossier en cours de vérification avec l'étude notariale."
+  },
+  {
+    "ref_id": "BAMS-2026-1025",
+    "category": "facility_management",
+    "description": "Gestion d'immeuble R+2 locatif à Calavi : suivi des loyers, interventions plomberie et surveillance parties communes.",
+    "urgency": "planned",
+    "location": "calavi",
+    "client_name": "Marc S.",
+    "client_phone": "+229 95 88 77 66",
+    "client_email": "marc.sossou@gmail.com",
+    "preferred_contact": "phone",
+    "status": "pending",
+    "created_at": "2026-11-29T00:16:12.279Z"
+  },
+  {
+    "ref_id": "BAMS-2026-1011",
+    "category": "evenementiel",
+    "description": "Organisation de la soirée annuelle d'entreprise (120 convives) : cocktail dînatoire, sonorisation, podium et régie générale.",
+    "urgency": "standard",
+    "location": "cotonou",
+    "client_name": "Cabinet B. & Associés",
+    "client_phone": "+229 96 44 33 22",
+    "client_email": "contact@cabinet-b.bj",
+    "preferred_contact": "whatsapp",
+    "status": "completed",
+    "created_at": "2026-11-28T00:16:12.279Z",
+    "admin_notes": "Événement clôturé avec succès."
+  }
+]
