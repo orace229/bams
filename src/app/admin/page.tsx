@@ -571,7 +571,28 @@ export default function AdminPage() {
         </div>
 
         {/* Requests Table / Cards */}
-        {filteredRequests.length === 0 ? (
+        {totalCount === 0 ? (
+          <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-4 shadow-sm">
+            <div className="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto border border-blue-100">
+              <Shield className="w-7 h-7" />
+            </div>
+            <div className="space-y-1">
+              <h3 className="text-lg font-black text-slate-800">Base de données réelle active (0 fausse donnée)</h3>
+              <p className="text-xs text-slate-500 max-w-md mx-auto">
+                Toutes les données simulées ont été supprimées. La base de données SQL enregistrera en direct les vraies demandes soumises par les clients.
+              </p>
+            </div>
+            <div className="pt-2">
+              <Link
+                href="/demande"
+                target="_blank"
+                className="inline-flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs py-2.5 px-4 rounded-xl shadow-md transition-all"
+              >
+                <span>Ouvrir le formulaire public (/demande) ➔</span>
+              </Link>
+            </div>
+          </div>
+        ) : filteredRequests.length === 0 ? (
           <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-3">
             <FileText className="w-10 h-10 text-slate-300 mx-auto" />
             <h3 className="text-base font-black text-slate-700">Aucune demande trouvée</h3>

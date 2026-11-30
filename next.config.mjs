@@ -8,6 +8,7 @@ const __dirname = path.dirname(__filename);
 const nextConfig = {
   outputFileTracingRoot: __dirname,
   reactStrictMode: true,
+  serverExternalPackages: ['node:sqlite'],
 };
 
 export default nextConfig;
