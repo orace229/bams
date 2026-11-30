@@ -18,40 +18,40 @@ export function WhyBams() {
     },
     {
       icon: <LineChart className="w-5 h-5 text-blue-600" />,
-      title: "Un suivi en temps réel",
-      desc: "Un suivi régulier et transparent (photos, rapports) qui vous permet de rester informé sans perdre de temps."
+      title: "Un suivi transparent",
+      desc: "Un suivi régulier avec photos et comptes-rendus qui vous permet de rester informé sans perdre de temps."
     },
     {
       icon: <RefreshCw className="w-5 h-5 text-blue-600" />,
       title: "Une offre qui évolue avec vous",
-      desc: "Votre contrat et vos interventions s'ajustent avec souplesse au fil du développement de vos activités."
+      desc: "Vos interventions et contrats s'ajustent avec souplesse au fil du développement de vos activités et besoins."
     }
   ];
 
   return (
-    <section id="engagement" className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-white">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+    <section id="engagement" className="py-14 sm:py-18 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-white">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
         
         {/* Left Column: Text & 4 Pillars Grid */}
         <div className="lg:col-span-7 space-y-6">
           <div className="space-y-3">
-            <span className="text-xs font-bold uppercase tracking-widest text-blue-700 bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
-              L&apos;Engagement BAMS
+            <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
+              Pourquoi nous faire confiance
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-slate-900 leading-tight">
-              Pourquoi BAMS ?
+            <h2 className="text-2xl sm:text-4xl font-black text-slate-900 leading-tight">
+              Pourquoi choisir BAMS ?
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-              Le temps est devenu un luxe. Nous vous aidons à le retrouver. Vous vivez. Vous travaillez. Vous développez vos activités. <strong className="text-slate-900 font-bold">Nous nous occupons de votre environnement.</strong>
+              Le temps est devenu un luxe. Nous vous aidons à le retrouver. Vous vivez, vous travaillez, vous développez vos projets : <strong className="text-slate-900 font-bold">BAMS s&apos;occupe de la coordination sur le terrain.</strong>
             </p>
           </div>
 
           {/* Devise Callout */}
-          <div className="p-4 sm:p-5 bg-blue-50/70 border border-blue-200 rounded-2xl space-y-1">
-            <p className="text-xs font-bold text-blue-900 leading-relaxed">
+          <div className="p-4 sm:p-5 bg-blue-50/70 border border-blue-200 rounded-2xl space-y-1.5">
+            <p className="text-xs sm:text-sm font-bold text-blue-900 leading-relaxed">
               « Bénin Assistance Multi Services (BAMS) : conciergerie, facility management et gestion de solutions. Un seul contact, plusieurs solutions. »
             </p>
-            <p className="text-[11px] text-blue-700 font-semibold">
+            <p className="text-xs text-blue-700 font-semibold">
               Devise officielle : <strong>Le temps, l&apos;énergie et le confort</strong>
             </p>
           </div>
@@ -61,7 +61,7 @@ export function WhyBams() {
             {points.map((pt, idx) => (
               <div
                 key={idx}
-                className="p-4 bg-slate-50 border border-slate-200 rounded-2xl shadow-sm hover:border-blue-400 hover:shadow-md transition-all space-y-2"
+                className="p-4 sm:p-5 bg-slate-50 border border-slate-200 rounded-2xl shadow-sm hover:border-slate-300 transition-all space-y-2"
               >
                 <div className="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center shadow-sm">
                   {pt.icon}
@@ -69,7 +69,7 @@ export function WhyBams() {
                 <h3 className="text-xs sm:text-sm font-black text-slate-900">
                   {pt.title}
                 </h3>
-                <p className="text-[11px] text-slate-600 leading-relaxed">
+                <p className="text-xs text-slate-600 leading-relaxed">
                   {pt.desc}
                 </p>
               </div>
@@ -79,39 +79,39 @@ export function WhyBams() {
           <div className="pt-2">
             <Link
               href="/contact"
-              className="inline-flex items-center space-x-2 text-xs font-extrabold text-blue-600 hover:text-blue-800 transition-colors"
+              className="inline-flex items-center space-x-2 text-xs font-bold text-blue-700 hover:text-blue-900 transition-colors"
             >
-              <span>Demander un diagnostic auprès du Call Center ({BAMS_INFO.phoneDisplay})</span>
+              <span>Échanger avec notre équipe ({BAMS_INFO.phoneDisplay})</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
 
-        {/* Right Column: Full Square Image Showcase (Natural 1:1 Aspect Ratio) */}
+        {/* Right Column: Full Square Image Showcase */}
         <div className="lg:col-span-5 w-full">
-          <div className="bg-slate-50 border border-slate-200 rounded-3xl p-3 sm:p-4 shadow-xl space-y-3">
+          <div className="bg-slate-50 border border-slate-200 rounded-3xl p-3 sm:p-4 shadow-sm space-y-3">
             
-            {/* Aspect Square: 1254x1254 fits at 100% with no cut heads! */}
             <div className="relative aspect-square w-full rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm">
               <Image
                 src="/images/facility_management_immeuble.jpeg"
                 alt="Supervision technique d'immeuble et gestion de chantiers par BAMS"
                 fill
                 className="object-cover object-top"
-                sizes="(max-width: 1024px) 100vw, 500px"
+                sizes="(max-width: 1024px) 100vw, 450px"
               />
             </div>
 
-            {/* Clear, un-obscuring caption below the image */}
             <div className="p-2 space-y-1">
-              <div className="flex items-center space-x-2 text-blue-700">
-                <ShieldCheck className="w-4 h-4 shrink-0" />
-                <span className="text-xs font-black uppercase tracking-wider">
-                  Supervision &amp; Rigueur Opérationnelle
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-extrabold uppercase text-blue-700 tracking-wider">
+                  Supervision &amp; Chantier
+                </span>
+                <span className="text-xs font-mono font-bold text-slate-800">
+                  Rigueur &amp; Sécurité
                 </span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Coordination sur place de chaque corps de métier (techniciens, agents d&apos;entretien, sécurité et chantiers) avec reporting régulier.
+                Des professionnels qualifiés et un coordinateur unique pour chaque projet ou bâtiment au Bénin.
               </p>
             </div>
 

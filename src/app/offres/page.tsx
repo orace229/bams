@@ -36,7 +36,7 @@ export default function OffresPage() {
           Nos 3 Grandes Offres de Services
         </h1>
         <p className="text-base text-slate-600 leading-relaxed">
-          Bénin Assistance Multi Services (BAMS) : conciergerie, facility management et gestion de solutions. Un guichet unique au Bénin pour piloter vos démarches, votre environnement de vie/travail et vos événements.
+          Bénin Assistance Multi Services (BAMS) : conciergerie, facility management et gestion de solutions. Un seul interlocuteur au Bénin pour piloter vos démarches, votre cadre de vie ou de travail et vos événements. « Un seul contact, plusieurs solutions. »
         </p>
       </div>
 

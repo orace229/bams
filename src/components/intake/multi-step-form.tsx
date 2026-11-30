@@ -7,23 +7,26 @@ import { intakeSchema, IntakeFormData } from "@/lib/validations/intake-schema";
 import { generateRefId, buildWhatsAppUrl } from "@/lib/utils";
 import { BAMS_INFO } from "@/lib/constants";
 import { 
-  CheckCircle, 
+  CheckCircle2, 
   Send, 
   MessageSquare, 
-  ArrowRight, 
-  ArrowLeft, 
-  Sparkles, 
+  Phone, 
   Building2, 
+  Sparkles, 
   Calendar, 
-  AlertCircle
+  Clock, 
+  MapPin, 
+  User, 
+  FileText,
+  HelpCircle,
+  ShieldCheck
 } from "lucide-react";
 
-interface MultiStepIntakeFormProps {
+interface IntakeFormProps {
   initialCategory?: "consulting" | "facility_management" | "conciergerie" | "evenementiel" | "sur_mesure";
 }
 
-export function MultiStepIntakeForm({ initialCategory }: MultiStepIntakeFormProps) {
-  const [step, setStep] = useState<number>(1);
+export function MultiStepIntakeForm({ initialCategory }: IntakeFormProps) {
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [submittedData, setSubmittedData] = useState<(IntakeFormData & { ref_id: string }) | null>(null);
 
@@ -32,7 +35,6 @@ export function MultiStepIntakeForm({ initialCategory }: MultiStepIntakeFormProp
     handleSubmit,
     setValue,
     watch,
-    trigger,
     formState: { errors }
   } = useForm<IntakeFormData>({
     resolver: zodResolver(intakeSchema),
@@ -41,6 +43,10 @@ export function MultiStepIntakeForm({ initialCategory }: MultiStepIntakeFormProp
       urgency: "standard",
       location: "cotonou",
       preferred_contact: "whatsapp",
+      description: "",
+      client_name: "",
+      client_phone: "",
+      client_email: "",
     }
   });
 
@@ -52,19 +58,8 @@ export function MultiStepIntakeForm({ initialCategory }: MultiStepIntakeFormProp
   }, [initialCategory, setValue]);
 
   const selectedCategory = watch("category");
-  const selectedContact = watch("preferred_contact");
-
-  const nextStep = async () => {
-    let isValid = false;
-    if (step === 1) {
-      isValid = await trigger(["category", "urgency", "location"]);
-    } else if (step === 2) {
-      isValid = await trigger(["description"]);
-    }
-    if (isValid) setStep((prev) => prev + 1);
-  };
-
-  const prevStep = () => setStep((prev) => prev - 1);
+  const selectedLocation = watch("location");
+  const selectedUrgency = watch("urgency");
 
   const onSubmit = async (data: IntakeFormData) => {
     setSubmitting(true);
@@ -77,11 +72,13 @@ export function MultiStepIntakeForm({ initialCategory }: MultiStepIntakeFormProp
         body: JSON.stringify({ ...data, ref_id }),
       });
 
-      const result = await res.json();
-      console.log("Intake submitted successfully:", result);
+      if (!res.ok) {
+        console.warn("Intake API returned non-OK status:", res.status);
+      }
       setSubmittedData({ ...data, ref_id });
     } catch (err) {
       console.error("Submission error:", err);
+      // Still set submitted data so the user gets their reference ID
       setSubmittedData({ ...data, ref_id });
     } finally {
       setSubmitting(false);
@@ -91,18 +88,18 @@ export function MultiStepIntakeForm({ initialCategory }: MultiStepIntakeFormProp
   const getCategoryLabel = (cat: string) => {
     switch (cat) {
       case "conciergerie":
-      case "consulting": return "1. Conciergerie & Assistance";
-      case "facility_management": return "2. Facility Management (Maison, bureau, immeuble)";
-      case "evenementiel": return "3. Planification Événementielle";
-      default: return "Sur-Mesure";
+      case "consulting": return "Conciergerie & Assistance";
+      case "facility_management": return "Facility Management (Maison, bureau, immeuble)";
+      case "evenementiel": return "Planification Événementielle";
+      default: return "Autre / Sur-Mesure";
     }
   };
 
   const getUrgencyLabel = (urg: string) => {
     switch (urg) {
-      case "standard": return "Standard (Sous 48h)";
-      case "urgent": return "🔥 Urgent (Sous 24h)";
-      default: return "📅 Planifié (Projet futur)";
+      case "urgent": return "Urgent (Sous 24h)";
+      case "planned": return "Projet planifié (À moyen terme)";
+      default: return "Standard (Sous 48h)";
     }
   };
 
@@ -113,317 +110,290 @@ export function MultiStepIntakeForm({ initialCategory }: MultiStepIntakeFormProp
       case "portonovo": return "Porto-Novo";
       case "parakou": return "Parakou";
       case "diaspora": return "Diaspora (International)";
-      default: return "Autre Région";
+      default: return "Autre région au Bénin";
     }
   };
 
   return (
-    <section id="formulaire-intake" className="py-8 sm:py-12 px-3 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
-      <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-10 shadow-xl relative overflow-hidden w-full">
-        
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8 space-y-2">
-          <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
-            Formulaire Officiel d&apos;Intake
-          </span>
-          <h2 className="text-xl sm:text-3xl font-black text-slate-900">
-            Exprimez votre besoin au Call Center BAMS
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600">
-            Complétez ce formulaire guidé. Prise en charge sous 30 minutes garantie.
-          </p>
-        </div>
+    <div className="w-full">
+      {submittedData ? (
+        /* Confirmation écran client chaleureuse et concrète */
+        <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-lg text-center space-y-6 max-w-2xl mx-auto">
+          <div className="w-16 h-16 bg-emerald-50 text-emerald-600 border border-emerald-200 rounded-full flex items-center justify-center mx-auto shadow-sm">
+            <CheckCircle2 className="w-9 h-9" />
+          </div>
 
-        {/* Progress Indicator */}
-        {!submittedData && (
-          <div className="mb-6 sm:mb-8 max-w-md mx-auto">
-            <div className="flex justify-between text-[11px] sm:text-xs font-bold text-slate-500 mb-2">
-              <span className={step >= 1 ? "text-blue-600" : ""}>1. Domaine</span>
-              <span className={step >= 2 ? "text-blue-600" : ""}>2. Description</span>
-              <span className={step >= 3 ? "text-blue-600" : ""}>3. Coordonnées</span>
+          <div className="space-y-2">
+            <h3 className="text-2xl sm:text-3xl font-black text-slate-900">
+              Votre demande a bien été reçue !
+            </h3>
+            <p className="text-sm text-slate-600 max-w-lg mx-auto">
+              Un coordinateur BAMS a été notifié de votre besoin. Nous prenons contact avec vous dans les plus brefs délais pour organiser l&apos;intervention.
+            </p>
+          </div>
+
+          {/* Récapitulatif simple et lisible */}
+          <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200 text-left space-y-3 text-xs sm:text-sm">
+            <div className="flex justify-between items-center border-b border-slate-200 pb-2.5">
+              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Référence de votre dossier :</span>
+              <span className="font-mono font-black text-blue-700 text-base">{submittedData.ref_id}</span>
             </div>
-            <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-              <div 
-                className="bg-blue-600 h-full transition-all duration-300"
-                style={{ width: `${(step / 3) * 100}%` }}
-              />
+            <div className="space-y-1.5 text-slate-700 text-xs">
+              <p><strong className="text-slate-900">Service :</strong> {getCategoryLabel(submittedData.category)}</p>
+              <p><strong className="text-slate-900">Localisation :</strong> {getLocationLabel(submittedData.location)}</p>
+              <p><strong className="text-slate-900">Contact :</strong> {submittedData.client_name} ({submittedData.client_phone})</p>
+              <p><strong className="text-slate-900">Délai souhaité :</strong> {getUrgencyLabel(submittedData.urgency)}</p>
             </div>
           </div>
-        )}
 
-        {/* Submitted State View */}
-        {submittedData ? (
-          <div className="text-center space-y-5 sm:space-y-6 py-4 sm:py-6">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-blue-50 text-blue-600 border border-blue-200 rounded-full flex items-center justify-center mx-auto shadow-sm">
-              <CheckCircle className="w-8 h-8 sm:w-10 sm:h-10 text-blue-600" />
-            </div>
+          {/* Boutons d'action immédiats */}
+          <div className="space-y-3 pt-2">
+            <a
+              href={buildWhatsAppUrl(
+                BAMS_INFO.whatsappPhone,
+                `Bonjour BAMS,\n\nJe viens de soumettre ma demande sur le site (Dossier : *${submittedData.ref_id}*).\n\n- Nom : ${submittedData.client_name}\n- Service : ${getCategoryLabel(submittedData.category)}\n- Ville : ${getLocationLabel(submittedData.location)}\n- Besoin : ${submittedData.description}`
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition-all flex items-center justify-center space-x-2 text-sm"
+            >
+              <MessageSquare className="w-5 h-5" />
+              <span>Échanger tout de suite sur WhatsApp</span>
+            </a>
 
-            <div className="space-y-1.5">
-              <h3 className="text-xl sm:text-2xl font-black text-slate-900">
-                Demande transmise avec succès !
-              </h3>
-              <p className="text-xs text-slate-600 max-w-md mx-auto">
-                Votre référence dossier a été générée. Le Call Center BAMS qualifie actuellement votre besoin pour un retour sous 30 minutes.
-              </p>
-            </div>
-
-            {/* Receipt Card */}
-            <div className="max-w-md mx-auto p-4 sm:p-5 bg-slate-50 rounded-2xl border border-slate-200 text-left space-y-2 sm:space-y-3 shadow-sm">
-              <div className="flex justify-between items-center border-b border-slate-200 pb-2">
-                <span className="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-widest">RÉFÉRENCE DOSSIER</span>
-                <span className="text-xs sm:text-sm font-black text-blue-600">{submittedData.ref_id}</span>
-              </div>
-              <div className="text-xs space-y-1 text-slate-700">
-                <p><strong>Offre :</strong> {getCategoryLabel(submittedData.category)}</p>
-                <p><strong>Urgence :</strong> {getUrgencyLabel(submittedData.urgency)}</p>
-                <p><strong>Localisation :</strong> {getLocationLabel(submittedData.location)}</p>
-                <p><strong>Client :</strong> {submittedData.client_name} ({submittedData.client_phone})</p>
-              </div>
-            </div>
-
-            {/* Instant WhatsApp Payload Trigger */}
-            <div className="max-w-md mx-auto pt-2 space-y-3">
+            <div className="flex flex-col sm:flex-row gap-3">
               <a
-                href={buildWhatsAppUrl(
-                  BAMS_INFO.whatsappPhone,
-                  `Bonjour BAMS Call Center,\n\nJe viens de valider la demande *${submittedData.ref_id}* sur le site.\n\n- *Offre* : ${getCategoryLabel(submittedData.category)}\n- *Urgence* : ${getUrgencyLabel(submittedData.urgency)}\n- *Zone* : ${getLocationLabel(submittedData.location)}\n- *Demandeur* : ${submittedData.client_name}\n- *Téléphone* : ${submittedData.client_phone}\n- *Besoin* : ${submittedData.description}`
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full bg-slate-900 hover:bg-black text-white font-bold py-3.5 rounded-xl shadow-lg transition-all flex items-center justify-center space-x-2 text-xs sm:text-sm"
+                href={`tel:${BAMS_INFO.phone}`}
+                className="flex-1 bg-slate-900 hover:bg-black text-white font-bold py-3 px-4 rounded-xl transition-all flex items-center justify-center space-x-2 text-xs"
               >
-                <MessageSquare className="w-4 h-4 text-blue-400" />
-                <span>Confirmer sur WhatsApp (01 41 26 33 72)</span>
+                <Phone className="w-4 h-4 text-blue-400" />
+                <span>Appeler le {BAMS_INFO.phoneDisplay}</span>
               </a>
 
               <button
-                onClick={() => {
-                  setSubmittedData(null);
-                  setStep(1);
-                }}
-                className="text-xs font-semibold text-slate-500 hover:text-slate-800 transition-colors"
+                type="button"
+                onClick={() => setSubmittedData(null)}
+                className="flex-1 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold py-3 px-4 rounded-xl transition-colors text-xs"
               >
-                Formuler une autre demande
+                Envoyer une autre demande
               </button>
             </div>
-
           </div>
-        ) : (
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 sm:space-y-6">
-            
-            {/* STEP 1: Offer Category, Urgency, Location */}
-            {step === 1 && (
-              <div className="space-y-5 sm:space-y-6">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2.5">
-                    1. Choisissez le domaine d&apos;intervention *
-                  </label>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                    {[
-                      { id: "conciergerie", title: "1. Conciergerie & Assistance", icon: <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" /> },
-                      { id: "facility_management", title: "2. Facility Management", icon: <Building2 className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" /> },
-                      { id: "evenementiel", title: "3. Planification Événementielle", icon: <Calendar className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" /> },
-                    ].map((item) => (
-                      <button
-                        type="button"
-                        key={item.id}
-                        onClick={() => setValue("category", item.id as any)}
-                        className={`p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border text-left flex sm:flex-col justify-between items-center sm:items-start space-y-0 sm:space-y-3 transition-all ${
-                          selectedCategory === item.id
-                            ? "bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-600/20"
-                            : "bg-slate-50 text-slate-800 border-slate-200 hover:border-blue-400"
-                        }`}
-                      >
-                        <div className="flex items-center space-x-2 sm:space-x-0 sm:justify-between w-full">
-                          <span className={selectedCategory === item.id ? "text-white" : "text-blue-600"}>{item.icon}</span>
-                          {selectedCategory === item.id && <CheckCircle className="w-4 h-4 text-white sm:ml-auto" />}
-                        </div>
-                        <span className="text-xs font-bold">{item.title}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
+        </div>
+      ) : (
+        /* Formulaire complet en une seule étape claire et humaine */
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-8 bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-sm">
+          
+          {/* Section 1: Choix du service */}
+          <div className="space-y-3">
+            <div className="flex items-center space-x-2">
+              <span className="w-6 h-6 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-xs font-bold">1</span>
+              <h3 className="text-base font-black text-slate-900">
+                Quel service recherchez-vous ?
+              </h3>
+            </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                      Niveau d&apos;urgence *
-                    </label>
-                    <select
-                      {...register("urgency")}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-xs sm:text-sm text-slate-900 outline-none focus:ring-2 focus:ring-blue-500"
-                    >
-                      <option value="standard">Standard (Traitement sous 48h)</option>
-                      <option value="urgent">🔥 Urgent (Traitement sous 24h)</option>
-                      <option value="planned">📅 Projet planifié (À venir)</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                      Zone d&apos;intervention *
-                    </label>
-                    <select
-                      {...register("location")}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-xs sm:text-sm text-slate-900 outline-none focus:ring-2 focus:ring-blue-500"
-                    >
-                      <option value="cotonou">Cotonou &amp; Environs</option>
-                      <option value="calavi">Abomey-Calavi &amp; Godomey</option>
-                      <option value="portonovo">Porto-Novo</option>
-                      <option value="parakou">Parakou / Nord Bénin</option>
-                      <option value="diaspora">Diaspora / International</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div className="flex justify-end pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              {[
+                { 
+                  id: "conciergerie", 
+                  title: "1. Conciergerie & Assistance", 
+                  desc: "Intendance, courses, démarches administratives, aide au quotidien.",
+                  icon: <Sparkles className="w-5 h-5" /> 
+                },
+                { 
+                  id: "facility_management", 
+                  title: "2. Facility Management", 
+                  desc: "Maison, bureaux, immeubles : entretien, clim, électricité, plomberie.",
+                  icon: <Building2 className="w-5 h-5" /> 
+                },
+                { 
+                  id: "evenementiel", 
+                  title: "3. Planification Événementielle", 
+                  desc: "Mariages, séminaires, fêtes : organisation de A à Z.",
+                  icon: <Calendar className="w-5 h-5" /> 
+                },
+              ].map((item) => {
+                const isSelected = selectedCategory === item.id;
+                return (
                   <button
                     type="button"
-                    onClick={nextStep}
-                    className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl flex items-center justify-center space-x-2 text-xs sm:text-sm shadow-md shadow-blue-600/20"
+                    key={item.id}
+                    onClick={() => setValue("category", item.id as any)}
+                    className={`p-4 rounded-2xl border text-left transition-all flex flex-col justify-between space-y-2.5 ${
+                      isSelected
+                        ? "bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-600/20"
+                        : "bg-slate-50 text-slate-800 border-slate-200 hover:border-slate-300 hover:bg-slate-100/70"
+                    }`}
                   >
-                    <span>Étape suivante</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <div className="flex items-center justify-between w-full">
+                      <span className={isSelected ? "text-white" : "text-blue-600"}>
+                        {item.icon}
+                      </span>
+                      {isSelected && <CheckCircle2 className="w-4 h-4 text-white" />}
+                    </div>
+                    <div>
+                      <p className="text-xs font-black">{item.title}</p>
+                      <p className={`text-[11px] leading-snug mt-1 ${isSelected ? "text-blue-100" : "text-slate-500"}`}>
+                        {item.desc}
+                      </p>
+                    </div>
                   </button>
-                </div>
-              </div>
+                );
+              })}
+            </div>
+            {errors.category && (
+              <p className="text-xs text-red-600 font-medium">{errors.category.message}</p>
             )}
+          </div>
 
-            {/* STEP 2: Detailed Description */}
-            {step === 2 && (
-              <div className="space-y-5 sm:space-y-6">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                    2. Description détaillée de votre besoin *
-                  </label>
-                  <textarea
-                    {...register("description")}
-                    rows={5}
-                    placeholder="Précisez la nature de la prestation, vos contraintes de temps, le lieu exact et toute information utile..."
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3.5 sm:p-4 text-xs sm:text-sm text-slate-900 outline-none focus:ring-2 focus:ring-blue-500 resize-none"
-                  />
-                  {errors.description && (
-                    <p className="text-xs text-red-600 mt-1 flex items-center gap-1 font-semibold">
-                      <AlertCircle className="w-3.5 h-3.5" />
-                      <span>{errors.description.message}</span>
+          {/* Section 2: Vos coordonnées directes */}
+          <div className="space-y-4 pt-2 border-t border-slate-100">
+            <div className="flex items-center space-x-2">
+              <span className="w-6 h-6 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-xs font-bold">2</span>
+              <h3 className="text-base font-black text-slate-900">
+                Vos coordonnées
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  Nom et Prénom *
+                </label>
+                <input
+                  type="text"
+                  placeholder="Ex: Patrice K."
+                  {...register("client_name")}
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+                />
+                {errors.client_name && (
+                  <p className="text-xs text-red-600 mt-1">{errors.client_name.message}</p>
+                )}
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  Numéro de téléphone / WhatsApp *
+                </label>
+                <input
+                  type="tel"
+                  placeholder="Ex: 01 41 26 33 72 ou +229..."
+                  {...register("client_phone")}
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+                />
+                {errors.client_phone && (
+                  <p className="text-xs text-red-600 mt-1">{errors.client_phone.message}</p>
+                )}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  Ville ou Zone géographique *
+                </label>
+                <select
+                  {...register("location")}
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+                >
+                  <option value="cotonou">Cotonou (Haie Vive, Cadjèhoun, Akpakpa, etc.)</option>
+                  <option value="calavi">Abomey-Calavi &amp; environs</option>
+                  <option value="portonovo">Porto-Novo &amp; Ouémé</option>
+                  <option value="parakou">Parakou / Nord Bénin</option>
+                  <option value="autre_benin">Autre ville au Bénin</option>
+                  <option value="diaspora">Diaspora béninoise (France, USA, Canada, Afrique...)</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  Email <span className="text-slate-400 font-normal">(facultatif)</span>
+                </label>
+                <input
+                  type="email"
+                  placeholder="Ex: contact@exemple.com"
+                  {...register("client_email")}
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Section 3: Votre besoin */}
+          <div className="space-y-4 pt-2 border-t border-slate-100">
+            <div className="flex items-center space-x-2">
+              <span className="w-6 h-6 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-xs font-bold">3</span>
+              <h3 className="text-base font-black text-slate-900">
+                Décrivez votre situation ou votre demande
+              </h3>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                Précisez ce dont vous avez besoin *
+              </label>
+              <textarea
+                rows={4}
+                placeholder="Exemple : Bonjour, j'ai besoin d'une révision complète de la climatisation de notre bureau ainsi que d'un nettoyage avant notre rentrée la semaine prochaine..."
+                {...register("description")}
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+              />
+              {errors.description && (
+                <p className="text-xs text-red-600 mt-1">{errors.description.message}</p>
+              )}
+            </div>
+
+            {/* Délai / Urgence sobre */}
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                Délai d&apos;intervention souhaité
+              </label>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {[
+                  { id: "standard", label: "Standard", desc: "Dans les 48 heures" },
+                  { id: "urgent", label: "Urgent", desc: "Dans les 24 heures" },
+                  { id: "planned", label: "Planifié", desc: "Date ultérieure / Devis préalable" },
+                ].map((item) => (
+                  <button
+                    type="button"
+                    key={item.id}
+                    onClick={() => setValue("urgency", item.id as any)}
+                    className={`p-3 rounded-xl border text-left transition-all ${
+                      selectedUrgency === item.id
+                        ? "bg-slate-900 text-white border-slate-900"
+                        : "bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300"
+                    }`}
+                  >
+                    <p className="text-xs font-bold">{item.label}</p>
+                    <p className={`text-[11px] ${selectedUrgency === item.id ? "text-slate-300" : "text-slate-500"}`}>
+                      {item.desc}
                     </p>
-                  )}
-                </div>
-
-                <div className="flex flex-col-reverse sm:flex-row justify-between gap-2.5 pt-2">
-                  <button
-                    type="button"
-                    onClick={prevStep}
-                    className="w-full sm:w-auto bg-slate-100 text-slate-700 font-bold px-5 py-3 rounded-xl flex items-center justify-center space-x-2 text-xs sm:text-sm hover:bg-slate-200"
-                  >
-                    <ArrowLeft className="w-4 h-4" />
-                    <span>Retour</span>
                   </button>
-                  <button
-                    type="button"
-                    onClick={nextStep}
-                    className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl flex items-center justify-center space-x-2 text-xs sm:text-sm shadow-md shadow-blue-600/20"
-                  >
-                    <span>Étape suivante</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
+                ))}
               </div>
-            )}
+            </div>
+          </div>
 
-            {/* STEP 3: Contact Info & Final Submission */}
-            {step === 3 && (
-              <div className="space-y-5 sm:space-y-6">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                      Nom &amp; Prénom *
-                    </label>
-                    <input
-                      type="text"
-                      {...register("client_name")}
-                      placeholder="Ex: Carrière Dossou"
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-xs sm:text-sm text-slate-900 outline-none focus:ring-2 focus:ring-blue-500"
-                    />
-                    {errors.client_name && (
-                      <p className="text-xs text-red-600 font-semibold mt-1">{errors.client_name.message}</p>
-                    )}
-                  </div>
+          {/* Bouton de validation simple et direct */}
+          <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center space-x-2 text-xs text-slate-500">
+              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+              <span>Vos coordonnées sont protégées et traitées uniquement par l&apos;équipe BAMS.</span>
+            </div>
 
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                      Numéro Téléphone / WhatsApp *
-                    </label>
-                    <input
-                      type="tel"
-                      {...register("client_phone")}
-                      placeholder="Ex: 01 41 26 33 72 ou +229..."
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-xs sm:text-sm text-slate-900 outline-none focus:ring-2 focus:ring-blue-500"
-                    />
-                    {errors.client_phone && (
-                      <p className="text-xs text-red-600 font-semibold mt-1">{errors.client_phone.message}</p>
-                    )}
-                  </div>
-                </div>
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-black px-8 py-3.5 rounded-xl shadow-lg shadow-blue-600/20 text-sm flex items-center justify-center space-x-2 transition-all disabled:opacity-70"
+            >
+              <Send className="w-4 h-4" />
+              <span>{submitting ? "Envoi en cours..." : "Envoyer ma demande"}</span>
+            </button>
+          </div>
 
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                    Canal de retour privilégié
-                  </label>
-                  <div className="grid grid-cols-3 gap-2">
-                    {[
-                      { id: "whatsapp", label: "WhatsApp" },
-                      { id: "phone", label: "Appel" },
-                      { id: "email", label: "Email" },
-                    ].map((c) => (
-                      <button
-                        type="button"
-                        key={c.id}
-                        onClick={() => setValue("preferred_contact", c.id as any)}
-                        className={`py-2.5 px-2 rounded-xl border text-xs font-bold text-center transition-all ${
-                          selectedContact === c.id
-                            ? "bg-slate-900 text-white border-slate-900"
-                            : "bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300"
-                        }`}
-                      >
-                        {c.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="flex flex-col-reverse sm:flex-row justify-between gap-2.5 pt-2">
-                  <button
-                    type="button"
-                    onClick={prevStep}
-                    className="w-full sm:w-auto bg-slate-100 text-slate-700 font-bold px-5 py-3 rounded-xl flex items-center justify-center space-x-2 text-xs sm:text-sm hover:bg-slate-200"
-                  >
-                    <ArrowLeft className="w-4 h-4" />
-                    <span>Retour</span>
-                  </button>
-
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold px-7 py-3.5 rounded-xl flex items-center justify-center space-x-2 text-xs sm:text-sm shadow-xl shadow-blue-600/20 disabled:opacity-50"
-                  >
-                    {submitting ? (
-                      <span>Envoi en cours...</span>
-                    ) : (
-                      <>
-                        <span>Valider ma demande BAMS</span>
-                        <Send className="w-4 h-4" />
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
-            )}
-
-          </form>
-        )}
-
-      </div>
-    </section>
+        </form>
+      )}
+    </div>
   );
 }

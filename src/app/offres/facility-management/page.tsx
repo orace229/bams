@@ -79,7 +79,7 @@ export default function FacilityManagementPage() {
                 Devise BAMS : Le temps, l&apos;énergie et le confort
               </span>
               <p className="text-sm sm:text-lg font-bold leading-snug">
-                « Vous vivez. Vous travaillez. Vous développez vos activités. Nous nous occupons de votre environnement. »
+                « Un seul contact, plusieurs solutions. »
               </p>
             </div>
           </div>
@@ -91,7 +91,7 @@ export default function FacilityManagementPage() {
             « Le temps est devenu un luxe. Nous vous aidons à le retrouver. »
           </p>
           <p className="text-sm sm:text-base font-semibold text-slate-700">
-            Vous vivez. Vous travaillez. Vous développez vos activités. <span className="text-blue-600 font-bold">Nous nous occupons de votre environnement.</span>
+            Vous vivez. Vous travaillez. Vous développez vos activités. <span className="text-blue-600 font-bold">BAMS s&apos;occupe du reste.</span>
           </p>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pt-1">
             {FACILITY_MANAGEMENT_DATA.description}

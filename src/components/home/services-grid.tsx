@@ -3,135 +3,119 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Sparkles, Building2, Calendar, CheckCircle, ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 
 export function ServicesGrid() {
   const pillars = [
     {
       id: "conciergerie",
       slug: "conciergerie",
-      number: "01",
-      icon: <Sparkles className="w-5 h-5 text-blue-600" />,
-      tag: "Intendance & Diaspora",
+      tag: "Au quotidien & Diaspora",
       title: "1. Conciergerie & Assistance",
       image: "/images/conciergerie_assistance.jpeg",
-      alt: "Conciergerie et Assistance BAMS - Intendance et livraisons à domicile au Bénin",
-      subtitle: "Intendance personnalisée, démarches administratives, livraisons sécurisées et relais de confiance au Bénin.",
+      alt: "Conciergerie et Assistance BAMS - Intendance et démarches au Bénin",
+      subtitle: "Pour vos démarches administratives, vos livraisons et votre intendance au quotidien.",
+      description: "Vous manquez de temps ou vous êtes à l'étranger ? Nous faisons vos courses, réceptionnons vos livraisons, gérons vos formalités auprès des administrations locales et assurons le relais sur le terrain.",
       features: [
-        "Démarches administratives, formalités locales & notariales",
-        "Intendance privée, courses, réservations & livraisons à domicile",
-        "Relais de confiance pour la diaspora avec reporting régulier (photos/vidéos)",
+        "Démarches administratives, légalisations et formalités foncières",
+        "Intendance de maison : livraisons, courses, accueil et réservations",
+        "Relais de confiance pour la diaspora avec suivi photos et vidéos",
       ],
-      ctaText: "Demander une assistance",
-      highlight: false,
+      ctaText: "Confier une démarche ou intendance",
     },
     {
       id: "facility_management",
       slug: "facility-management",
-      number: "02",
-      icon: <Building2 className="w-5 h-5 text-blue-600" />,
-      tag: "Maison, Bureau & Immeuble",
+      tag: "Maison, bureau & immeuble",
       title: "2. Facility Management",
       image: "/images/facility_management_hero.jpeg",
       alt: "Facility Management - Entretien, maintenance et gestion de bâtiments",
       subtitle: "La gestion complète de votre maison, de votre bureau ou de votre immeuble.",
+      description: "Prendre soin de votre cadre de vie ou de travail, l'organiser et le suivre pour en assurer le bon fonctionnement, l'entretien, le confort et l'évolution sans que vous ayez à gérer chaque détail.",
       features: [
-        "Entretien & maintenance : électricité, plomberie, climatisation, propreté, réservoirs",
-        "Projets & chantiers : suivi de travaux, rénovations, solaire & vidéosurveillance",
-        "Gestion immobilière & patrimoine : suivi des biens et loyers pour propriétaires",
-        "Mise en exploitation, aménagement et déménagement clé en main",
+        "Entretien & dépannages : électricité, plomberie, climatisation, propreté, vidange des tanks",
+        "Projets & chantiers : suivi de travaux, rénovations, installation solaire et vidéosurveillance",
+        "Gestion immobilière : suivi technique des biens, occupants et loyers pour propriétaires",
+        "Mise en exploitation, aménagement de bureaux et déménagements",
       ],
-      ctaText: "Demander un diagnostic",
-      highlight: true,
+      ctaText: "Demander un diagnostic pour votre lieu",
+      featured: true,
     },
     {
       id: "evenementiel",
       slug: "evenementiel",
-      number: "03",
-      icon: <Calendar className="w-5 h-5 text-blue-600" />,
-      tag: "Réceptions & Moments Clés",
+      tag: "Grands moments & réceptions",
       title: "3. Planification Événementielle",
       image: "/images/planification_event.jpeg",
       alt: "Planification Événementielle BAMS - Coordination de réceptions et séminaires",
-      subtitle: "Orchestration clé en main de vos mariages, réceptions de prestige, anniversaires et séminaires.",
+      subtitle: "L'organisation et la coordination de vos réceptions et événements au Bénin.",
+      description: "Du mariage d'exception à la réception d'entreprise, nous sélectionnons des prestataires fiables (traiteurs, son, décoration) et assurons la régie générale le Jour J.",
       features: [
-        "Conception, scénographie et direction artistique de l'événement",
-        "Sélection et supervision de tous les prestataires (traiteurs, sonorisation, déco)",
-        "Régie générale et présence d'un coordinateur dédié le Jour J",
+        "Organisation complète et direction artistique sur mesure",
+        "Coordination des prestataires (traiteurs, sonorisation, mobilier)",
+        "Présence d'un régisseur BAMS dédié le Jour J pour votre tranquillité",
       ],
-      ctaText: "Planifier un événement",
-      highlight: false,
+      ctaText: "Planifier votre événement",
     },
   ];
 
   return (
     <section id="offres" className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-white">
       
-      {/* Section Header */}
-      <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 space-y-3">
-        <span className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-blue-600 bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
-          Les 3 Piliers BAMS
+      {/* Section Header - Sobre et direct */}
+      <div className="max-w-3xl mb-10 sm:mb-14 space-y-2.5 text-left">
+        <span className="text-xs font-bold uppercase tracking-wider text-blue-700">
+          Nos 3 grands domaines d&apos;intervention
         </span>
         <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900">
-          Trois solutions claires. Un interlocuteur unique.
+          Ce que BAMS prend en charge pour vous
         </h2>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl mx-auto">
-          Découvrez en un coup d&apos;œil nos domaines d&apos;intervention. Aucun forfait imposé : nous adaptons chaque programme à vos besoins précis.
+        <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+          Un seul interlocuteur pour coordonner tous vos besoins. Aucun forfait imposé : nous construisons ensemble un programme adapté à votre réalité.
         </p>
       </div>
 
-      {/* 3 Pillars Grid with ENORMOUS, High-Resolution Photos */}
+      {/* 3 Pillars Grid with Large Human-Curated Photos */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
         {pillars.map((pillar) => (
           <div
             key={pillar.id}
-            className={`rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 group ${
-              pillar.highlight
-                ? "bg-white border-2 border-blue-600 shadow-xl lg:-translate-y-2"
-                : "bg-slate-50 border border-slate-200 shadow-sm hover:border-blue-400 hover:shadow-lg"
+            className={`rounded-3xl overflow-hidden flex flex-col justify-between transition-all bg-white border ${
+              pillar.featured
+                ? "border-blue-600 shadow-md ring-1 ring-blue-600/20"
+                : "border-slate-200 shadow-sm hover:border-slate-300"
             }`}
           >
-            {/* Top Container: Enormous Photo */}
-            <div className="relative aspect-[16/11] w-full overflow-hidden bg-slate-200">
+            {/* Top Large Photo */}
+            <div className="relative aspect-[16/11] w-full overflow-hidden bg-slate-100">
               <Image
                 src={pillar.image}
                 alt={pillar.alt}
                 fill
-                className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                className="object-cover object-top"
                 sizes="(max-width: 1024px) 100vw, 33vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
-              
-              {/* Badge Overlay */}
-              <div className="absolute top-4 left-4 flex items-center space-x-2">
-                <span className="bg-white/95 backdrop-blur-sm px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider text-slate-900 shadow-sm">
-                  Pilier {pillar.number}
-                </span>
-                <span className="bg-blue-600/90 text-white px-2.5 py-1 rounded-full text-[10px] font-bold">
-                  {pillar.tag}
-                </span>
-              </div>
-
-              {/* Title on Image bottom */}
-              <div className="absolute bottom-3 left-4 right-4 text-white">
-                <h3 className="text-lg sm:text-xl font-black drop-shadow-sm">
-                  {pillar.title}
-                </h3>
+              <div className="absolute top-3.5 left-3.5 bg-slate-900/90 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                {pillar.tag}
               </div>
             </div>
 
             {/* Content Body */}
             <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5">
-              <div className="space-y-4">
-                <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
-                  {pillar.subtitle}
+              <div className="space-y-3.5">
+                <h3 className="text-xl font-black text-slate-900">
+                  {pillar.title}
+                </h3>
+                
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                  {pillar.description}
                 </p>
 
                 {/* Features Checklist */}
-                <div className="space-y-2.5 pt-2 border-t border-slate-200/80">
+                <div className="space-y-2 pt-3 border-t border-slate-100">
                   {pillar.features.map((feat, fIdx) => (
                     <div key={fIdx} className="flex items-start space-x-2.5 text-xs text-slate-700 leading-snug">
-                      <CheckCircle className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                      <span className="text-blue-600 font-bold shrink-0 mt-0.5">•</span>
                       <span>{feat}</span>
                     </div>
                   ))}
@@ -139,12 +123,12 @@ export function ServicesGrid() {
               </div>
 
               {/* Action Buttons */}
-              <div className="pt-4 border-t border-slate-200/80 space-y-2.5">
+              <div className="pt-4 border-t border-slate-100 space-y-2">
                 <Link
                   href={`/demande?offre=${pillar.id}`}
-                  className={`w-full py-3 px-4 rounded-xl font-bold text-xs flex items-center justify-center space-x-2 transition-all shadow-sm ${
-                    pillar.highlight
-                      ? "bg-blue-600 hover:bg-blue-700 text-white shadow-blue-600/25"
+                  className={`w-full py-3 px-4 rounded-xl font-bold text-xs flex items-center justify-center space-x-2 transition-all ${
+                    pillar.featured
+                      ? "bg-blue-600 hover:bg-blue-700 text-white shadow-sm"
                       : "bg-slate-900 hover:bg-black text-white"
                   }`}
                 >
@@ -154,9 +138,9 @@ export function ServicesGrid() {
 
                 <Link
                   href={`/offres/${pillar.slug}`}
-                  className="w-full py-2 text-center text-xs font-bold text-slate-500 hover:text-blue-600 transition-colors block"
+                  className="w-full py-2 text-center text-xs font-semibold text-slate-500 hover:text-blue-600 block transition-colors"
                 >
-                  Découvrir tous les détails ➔
+                  En savoir plus sur cette solution ➔
                 </Link>
               </div>
             </div>

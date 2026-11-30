@@ -1,48 +1,55 @@
 import React from "react";
 import Link from "next/link";
-import { FileText, Search, UserCheck, ArrowRight } from "lucide-react";
+import { MessageSquare, ClipboardCheck, CheckCircle2, ArrowRight } from "lucide-react";
+import { BAMS_INFO } from "@/lib/constants";
+import { buildWhatsAppUrl } from "@/lib/utils";
 
 export function ProcessTimeline() {
   const steps = [
     {
       num: "01",
-      icon: <FileText className="w-6 h-6 text-blue-600" />,
-      title: "1. Vous exprimez votre besoin",
-      description: "Vous soumettez votre demande sur la plateforme ou directement au Call Center WhatsApp (01 41 26 33 72). Vous indiquez l'urgence, la zone et la description du service."
+      icon: <MessageSquare className="w-6 h-6 text-blue-600" />,
+      title: "Vous nous expliquez votre besoin",
+      description: "Par message WhatsApp (01 41 26 33 72), par appel ou via notre formulaire en ligne. Vous décrivez ce que vous souhaitez faire réaliser à Cotonou ou partout au Bénin."
     },
     {
       num: "02",
-      icon: <Search className="w-6 h-6 text-blue-600" />,
-      title: "2. Le Call Center BAMS qualifie",
-      description: "Notre équipe analyse la faisabilité sous 30 minutes, établit la proposition claire (devis / périmètre) et sélectionne les compétences certifiées."
+      icon: <ClipboardCheck className="w-6 h-6 text-blue-600" />,
+      title: "Nous évaluons et convenons du plan",
+      description: "Un coordinateur BAMS échange avec vous, effectue si besoin une visite sur place et vous remet une proposition claire et transparente, sans frais cachés."
     },
     {
       num: "03",
-      icon: <UserCheck className="w-6 h-6 text-blue-600" />,
-      title: "3. Mobilisation & Suivi rigoureux",
-      description: "BAMS déploie l'intervention, coordonne l'exécution sur le terrain au Bénin et vous informe en temps réel jusqu'à validation finale."
+      icon: <CheckCircle2 className="w-6 h-6 text-blue-600" />,
+      title: "Nous réalisons et assurons le suivi",
+      description: "BAMS mobilise les équipes et artisans qualifiés, pilote les travaux ou l'intendance, et vous tient informé pas à pas avec photos et comptes-rendus jusqu'à satisfaction."
     }
   ];
 
+  const directWhatsAppUrl = buildWhatsAppUrl(
+    BAMS_INFO.whatsappPhone,
+    "Bonjour BAMS, je souhaite discuter d'une intervention avec votre équipe."
+  );
+
   return (
-    <section id="processus" className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-slate-50 border border-slate-200 rounded-3xl my-8 relative overflow-hidden shadow-sm">
-      <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
-        <span className="text-xs font-bold uppercase tracking-widest text-blue-700 bg-blue-100/70 px-3.5 py-1.5 rounded-full border border-blue-200">
-          Transparence &amp; Rigueur
+    <section id="processus" className="py-14 sm:py-18 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-slate-50 border border-slate-200 rounded-3xl my-8 relative overflow-hidden shadow-sm">
+      <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14 space-y-3">
+        <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-100/70 px-3.5 py-1.5 rounded-full border border-blue-200">
+          Comment nous travaillons
         </span>
-        <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
-          Comment BAMS prend le relais au Bénin
+        <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900">
+          Simple, clair et sans prise de tête
         </h2>
-        <p className="text-sm text-slate-600 leading-relaxed">
-          Un parcours simplifié en 3 étapes clés pour garantir efficacité, réactivité et sérénité.
+        <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+          Un fonctionnement transparent en 3 étapes pour vous faire gagner du temps et de la sérénité.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 relative z-10">
         {steps.map((step, idx) => (
           <div
             key={idx}
-            className="p-8 bg-white border border-slate-200 rounded-2xl relative space-y-4 hover:border-blue-400 hover:shadow-md transition-all"
+            className="p-6 sm:p-8 bg-white border border-slate-200 rounded-2xl relative space-y-4 hover:border-slate-300 transition-all shadow-sm"
           >
             <div className="flex items-center justify-between">
               <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center">
@@ -57,26 +64,30 @@ export function ProcessTimeline() {
               {step.title}
             </h3>
 
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               {step.description}
             </p>
           </div>
         ))}
       </div>
 
-      <div className="mt-12 text-center flex flex-wrap items-center justify-center gap-4">
-        <Link
-          href="/comment-ca-marche"
-          className="bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-bold px-6 py-3 rounded-xl text-xs transition-colors flex items-center space-x-2"
+      <div className="mt-10 sm:mt-12 text-center flex flex-wrap items-center justify-center gap-3">
+        <a
+          href={directWhatsAppUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3.5 rounded-xl text-xs sm:text-sm transition-colors flex items-center space-x-2 shadow-sm"
         >
-          <span>En savoir plus sur nos engagements</span>
-          <ArrowRight className="w-4 h-4 text-blue-600" />
-        </Link>
+          <MessageSquare className="w-4 h-4" />
+          <span>Discuter de votre projet sur WhatsApp</span>
+        </a>
+
         <Link
           href="/demande"
-          className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl text-xs transition-colors shadow-md shadow-blue-600/20"
+          className="bg-slate-900 hover:bg-black text-white font-bold px-6 py-3.5 rounded-xl text-xs sm:text-sm transition-colors shadow-sm flex items-center space-x-1.5"
         >
-          Déposer une demande maintenant
+          <span>Déposer une demande en ligne</span>
+          <ArrowRight className="w-4 h-4 text-blue-400" />
         </Link>
       </div>
     </section>

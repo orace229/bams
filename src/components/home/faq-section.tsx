@@ -19,16 +19,16 @@ export function FAQSection() {
 
   const faqs: FAQItem[] = [
     {
-      q: "Comment contacter le Call Center BAMS et quelles sont les disponibilités ?",
-      a: "BAMS dispose d'un numéro unique : 01 41 26 33 72 (ou +229 01 41 26 33 72). Notre Call Center est joignable 24/7 aussi bien par appel téléphonique direct que par messagerie instantanée WhatsApp."
+      q: "Comment contacter l'équipe BAMS et quand êtes-vous joignables ?",
+      a: "BAMS dispose d'un numéro direct : 01 41 26 33 72 (ou +229 01 41 26 33 72). Notre équipe est joignable tous les jours, aussi bien par appel téléphonique direct que par messagerie instantanée WhatsApp."
     },
     {
-      q: "Quel est le délai de prise en charge de ma demande ?",
-      a: "Dès que vous soumettez votre demande sur la plateforme ou sur WhatsApp, un coordinateur BAMS vous répond sous 30 minutes pour qualifier le besoin, définir le périmètre et vous proposer une solution chiffrée."
+      q: "Sous quel délai puis-je espérer une réponse ?",
+      a: "Dès réception de votre message ou de votre demande en ligne, un coordinateur BAMS vous répond rapidement pour comprendre votre besoin, vous donner les premiers conseils et convenir d'une visite ou d'un devis."
     },
     {
-      q: "En quoi consiste le Facility Management et comment est calculé le budget ?",
-      a: "Le Facility Management consiste à prendre soin de votre cadre de vie ou de travail (maison, bureau, immeuble) : entretien quotidien, projets/chantiers, gestion immobilière et aménagement. Notre carte n’est pas un forfait imposé : votre budget repose sur les honoraires de gestion BAMS, les prestations prévues à votre programme personnalisé et les dépenses exceptionnelles que vous approuvez avant engagement."
+      q: "En quoi consiste le Facility Management et comment se calcule le tarif ?",
+      a: "Le Facility Management consiste à prendre en charge l'organisation et le suivi technique de votre cadre de vie ou de travail (maison, bureau, immeuble) : entretien régulier, dépannages, climatisation, plomberie, électricité, travaux et gestion locative. Il n'y a aucun forfait imposé : votre budget est établi sur mesure selon vos besoins réels et validé ensemble avant tout début de prestation."
     },
     {
       q: "Comment BAMS sélectionne-t-il ses prestataires et techniciens ?",

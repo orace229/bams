@@ -87,7 +87,7 @@ export default function CommentCaMarchePage() {
             </h2>
           </div>
           <p className="text-sm text-slate-600 leading-relaxed">
-            Notre équipe analyse votre environnement et la faisabilité de votre demande en moins de 30 minutes. Pour le Facility Management, nous planifions un diagnostic du site afin de bâtir votre programme sur mesure (interventions, fréquences, modalités).
+            Notre équipe analyse vos espaces et la faisabilité de votre demande rapidement. Pour le Facility Management, nous planifions un diagnostic du site afin de bâtir votre programme sur mesure (interventions, fréquences, modalités).
           </p>
           <div className="p-4 bg-white border border-slate-200 rounded-2xl text-xs text-slate-700">
             <strong>Garantie BAMS :</strong> Vous recevez une proposition claire sans frais cachés avant tout engagement.

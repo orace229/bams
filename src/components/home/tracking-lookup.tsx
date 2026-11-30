@@ -90,14 +90,14 @@ export function TrackingLookup() {
       <div className="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-sm relative overflow-hidden">
         
         <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8 space-y-2">
-          <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-blue-700 bg-blue-100/70 px-3 py-1 rounded-full border border-blue-200">
-            Suivi &amp; Transparence BAMS
+          <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-100/70 px-3 py-1 rounded-full border border-blue-200">
+            Espace Suivi Dossier
           </span>
           <h2 className="text-xl sm:text-3xl font-black text-slate-900">
-            Suivre un dossier en direct
+            Vous avez déjà déposé une demande ?
           </h2>
           <p className="text-xs sm:text-sm text-slate-600">
-            Entrez votre numéro de référence (ex: <code className="bg-white px-2 py-0.5 rounded border border-slate-200 font-mono text-blue-600 font-bold">BAMS-2026-XXXX</code>) pour interroger la base de données en direct.
+            Entrez votre numéro de référence (ex: <code className="bg-white px-2 py-0.5 rounded border border-slate-200 font-mono text-blue-600 font-bold">BAMS-2026-XXXX</code>) pour connaître l&apos;état d&apos;avancement de votre intervention.
           </p>
         </div>
 
