@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { MessageSquare, PhoneCall, Menu, X, Headphones, ChevronDown } from "lucide-react";
+import { MessageSquare, PhoneCall, Menu, X, Headphones, ChevronDown, Shield } from "lucide-react";
 import { BAMS_INFO } from "@/lib/constants";
 import { buildWhatsAppUrl } from "@/lib/utils";
 
@@ -106,7 +106,7 @@ export function Header() {
                   onClick={() => setOffersDropdownOpen(false)}
                   className="block px-4 py-2.5 text-xs font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-600"
                 >
-                  🏢 2. Facility Management BAMS
+                  🏢 2. Facility Management
                 </Link>
                 <Link
                   href="/offres/evenementiel"
@@ -149,6 +149,15 @@ export function Header() {
             <MessageSquare className="w-3.5 h-3.5 text-blue-600" />
             <span>WhatsApp</span>
           </a>
+
+          <Link
+            href="/admin"
+            title="Espace Administrateur"
+            className="hidden sm:flex items-center space-x-1 text-slate-500 hover:text-blue-600 px-2.5 py-2 rounded-xl hover:bg-slate-50 transition-colors"
+          >
+            <Shield className="w-3.5 h-3.5" />
+            <span className="text-[11px] font-bold">Admin</span>
+          </Link>
 
           <Link
             href="/demande"
@@ -196,7 +205,7 @@ export function Header() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="block py-1.5 text-xs text-slate-700 hover:text-blue-600 font-semibold"
               >
-                🏢 2. Facility Management BAMS
+                🏢 2. Facility Management
               </Link>
               <Link
                 href="/offres/evenementiel"
@@ -238,6 +247,18 @@ export function Header() {
               className="py-2.5 px-3 rounded-xl hover:bg-slate-50 flex items-center justify-between"
             >
               <span>Contact Call Center</span>
+              <span className="text-slate-400 text-xs">➔</span>
+            </Link>
+
+            <Link
+              href="/admin"
+              onClick={() => setMobileMenuOpen(false)}
+              className="py-2.5 px-3 rounded-xl hover:bg-slate-50 flex items-center justify-between text-slate-500 hover:text-blue-600 text-xs"
+            >
+              <span className="flex items-center space-x-1.5">
+                <Shield className="w-3.5 h-3.5 text-blue-600" />
+                <span>Espace Administrateur</span>
+              </span>
               <span className="text-slate-400 text-xs">➔</span>
             </Link>
           </nav>

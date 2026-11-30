@@ -92,7 +92,7 @@ export function MultiStepIntakeForm({ initialCategory }: MultiStepIntakeFormProp
     switch (cat) {
       case "conciergerie":
       case "consulting": return "1. Conciergerie & Assistance";
-      case "facility_management": return "2. Facility Management BAMS (Maison, bureau, immeuble)";
+      case "facility_management": return "2. Facility Management (Maison, bureau, immeuble)";
       case "evenementiel": return "3. Planification Événementielle";
       default: return "Sur-Mesure";
     }
@@ -221,7 +221,7 @@ export function MultiStepIntakeForm({ initialCategory }: MultiStepIntakeFormProp
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     {[
                       { id: "conciergerie", title: "1. Conciergerie & Assistance", icon: <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" /> },
-                      { id: "facility_management", title: "2. Facility Management BAMS", icon: <Building2 className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" /> },
+                      { id: "facility_management", title: "2. Facility Management", icon: <Building2 className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" /> },
                       { id: "evenementiel", title: "3. Planification Événementielle", icon: <Calendar className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" /> },
                     ].map((item) => (
                       <button

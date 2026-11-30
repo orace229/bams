@@ -45,7 +45,7 @@ export function Footer() {
           <h4 className="text-sm font-black text-slate-900 uppercase tracking-wider">Nos Piliers</h4>
           <ul className="space-y-2 text-slate-600 font-medium">
             <li><Link href="/offres/conciergerie" className="hover:text-blue-600 transition-colors">1. Conciergerie &amp; Assistance</Link></li>
-            <li><Link href="/offres/facility-management" className="hover:text-blue-600 transition-colors">2. Facility Management BAMS</Link></li>
+            <li><Link href="/offres/facility-management" className="hover:text-blue-600 transition-colors">2. Facility Management</Link></li>
             <li><Link href="/offres/evenementiel" className="hover:text-blue-600 transition-colors">3. Planification Événementielle</Link></li>
             <li><Link href="/offres" className="hover:text-blue-600 transition-colors font-bold text-blue-600">Toutes les offres ➔</Link></li>
           </ul>
@@ -59,6 +59,7 @@ export function Footer() {
             <li><Link href="/comment-ca-marche" className="hover:text-blue-600 transition-colors">Comment ça marche</Link></li>
             <li><Link href="/demande" className="hover:text-blue-600 transition-colors font-bold text-blue-600">Déposer une demande</Link></li>
             <li><Link href="/contact" className="hover:text-blue-600 transition-colors">Call Center 24/7</Link></li>
+            <li><Link href="/admin" className="hover:text-blue-600 transition-colors text-slate-500">Connexion Admin</Link></li>
           </ul>
         </div>
 

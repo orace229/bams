@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 
 export const metadata = {
   title: "Nos Offres — BAMS | Bénin Assistance Multi Services",
-  description: "Découvrez les 3 grands domaines d'intervention de BAMS au Bénin : Conciergerie & Assistance, Facility Management BAMS, et Planification Événementielle.",
+  description: "Découvrez les 3 grands domaines d'intervention de BAMS au Bénin : Conciergerie & Assistance, Facility Management, et Planification Événementielle.",
 };
 
 export default function OffresPage() {

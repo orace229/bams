@@ -17,11 +17,11 @@ export const BAMS_INFO = {
 };
 
 export const FACILITY_MANAGEMENT_DATA = {
-  title: "Facility Management BAMS",
+  title: "Facility Management",
   tagline: "La gestion complète de votre maison, de votre bureau ou de votre immeuble",
   hook: "Le temps est devenu un luxe. Nous vous aidons à le retrouver.",
-  punchline: "Vous vivez. Vous travaillez. Vous développez vos activités. Nous nous occupons de votre environnement.",
-  description: "Le Facility Management BAMS consiste à prendre soin de votre cadre de vie ou de travail, à l’organiser et à le suivre, pour en assurer le bon fonctionnement, l’entretien, le confort et l’évolution. Notre mission est simple : vous permettre de profiter pleinement de votre environnement sans avoir à gérer chaque détail. Un seul contact, plusieurs solutions.",
+  punchline: "Vous vivez. Vous travaillez. Vous développez vos activités. Nous nous occupons de votre cadre.",
+  description: "Le Facility Management consiste à prendre soin de votre cadre de vie ou de travail, à l’organiser et à le suivre, pour en assurer le bon fonctionnement, l’entretien, le confort et l’évolution. Notre mission est simple : vous permettre de profiter pleinement de votre environnement sans avoir à gérer chaque détail. Un seul contact, plusieurs solutions.",
   targets: [
     {
       title: "Pour les particuliers",
@@ -185,7 +185,7 @@ export const OFFERS_DATA: OfferDetail[] = [
   },
   {
     id: "facility_management",
-    title: "2. Facility Management BAMS",
+    title: "2. Facility Management",
     subtitle: "La gestion complète de votre maison, de votre bureau ou de votre immeuble.",
     iconName: "Key",
     badge: "Gestion Complète Cadre de Vie & Travail",

@@ -1,269 +1,167 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { OFFERS_DATA } from "@/lib/constants";
-import { OfferCategory } from "@/lib/types";
-import { Briefcase, Building2, Calendar, CheckCircle, ArrowRight, ShieldCheck, Wrench, Building, Sparkles } from "lucide-react";
+import { Sparkles, Building2, Calendar, CheckCircle, ArrowRight } from "lucide-react";
 
 export function ServicesGrid() {
-  const [activeTab, setActiveTab] = useState<OfferCategory>("facility_management");
-  const [facilityVisualTab, setFacilityVisualTab] = useState<"recurrent" | "building">("recurrent");
-
-  const activeOffer = OFFERS_DATA.find((o) => o.id === activeTab) || OFFERS_DATA[1];
-
-  const getIcon = (id: string) => {
-    switch (id) {
-      case "conciergerie": return <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600 shrink-0" />;
-      case "facility_management": return <Building2 className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600 shrink-0" />;
-      case "evenementiel": return <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600 shrink-0" />;
-      default: return <Briefcase className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600 shrink-0" />;
-    }
-  };
-
-  const getOfferSlug = (id: string) => {
-    if (id === "facility_management") return "facility-management";
-    if (id === "conciergerie") return "conciergerie";
-    return id;
-  };
-
-  // Image mapping tailored to natural aspect ratios
-  const getOfferVisual = () => {
-    switch (activeTab) {
-      case "facility_management":
-        if (facilityVisualTab === "recurrent") {
-          return {
-            src: "/images/facility_recurrent_maintenance.jpeg",
-            alt: "Techniciens BAMS en intervention maintenance climatisation, plomberie et électricité",
-            tag: "Entretien Récurrent en Résidence",
-            title: "Maintenance Climatisation, Plomberie & Électricité",
-            caption: "Nos techniciens interviennent chez vous avec rigueur : dépannage, vidange de tanks, propreté et installations.",
-            aspect: "aspect-square",
-          };
-        } else {
-          return {
-            src: "/images/facility_management_hero.jpeg",
-            alt: "Facility manager supervisant les opérations en immeuble et locaux d'entreprises",
-            tag: "Gestion d'Immeuble & Chantiers",
-            title: "Supervision Globale de Sites & Locaux",
-            caption: "Un facility manager dédié pour coordonner les prestataires, la sécurité, le confort et les travaux.",
-            aspect: "aspect-[4/3]",
-          };
-        }
-      case "conciergerie":
-        return {
-          src: "/images/conciergerie_assistance.jpeg",
-          alt: "Conciergerie et Assistance BAMS - Intendance et livraisons à domicile",
-          tag: "Intendance & Services du Quotidien",
-          title: "Conciergerie Privée & Démarches au Bénin",
-          caption: "Prise en charge de vos démarches administratives, intendance, livraisons sécurisées, accueil et relais diaspora de confiance.",
-          aspect: "aspect-[4/3]",
-        };
-      case "evenementiel":
-        return {
-          src: "/images/planification_event.jpeg",
-          alt: "Directeur de projet événementiel BAMS supervisant une réception de prestige",
-          tag: "Événements & Réceptions",
-          title: "Régie Générale & Coordination du Jour J",
-          caption: "Sélection traiteurs, scénographie, sonorisation et présence d'un régisseur dédié pour une tranquillité totale.",
-          aspect: "aspect-[4/3]",
-        };
-      default:
-        return {
-          src: "/images/facility_recurrent_maintenance.jpeg",
-          alt: "Service BAMS",
-          tag: "Excellence BAMS",
-          title: "Intervention Certifiée",
-          caption: "Un seul contact, plusieurs solutions.",
-          aspect: "aspect-square",
-        };
-    }
-  };
-
-  const visual = getOfferVisual();
+  const pillars = [
+    {
+      id: "conciergerie",
+      slug: "conciergerie",
+      number: "01",
+      icon: <Sparkles className="w-5 h-5 text-blue-600" />,
+      tag: "Intendance & Diaspora",
+      title: "1. Conciergerie & Assistance",
+      image: "/images/conciergerie_assistance.jpeg",
+      alt: "Conciergerie et Assistance BAMS - Intendance et livraisons à domicile au Bénin",
+      subtitle: "Intendance personnalisée, démarches administratives, livraisons sécurisées et relais de confiance au Bénin.",
+      features: [
+        "Démarches administratives, formalités locales & notariales",
+        "Intendance privée, courses, réservations & livraisons à domicile",
+        "Relais de confiance pour la diaspora avec reporting régulier (photos/vidéos)",
+      ],
+      ctaText: "Demander une assistance",
+      highlight: false,
+    },
+    {
+      id: "facility_management",
+      slug: "facility-management",
+      number: "02",
+      icon: <Building2 className="w-5 h-5 text-blue-600" />,
+      tag: "Maison, Bureau & Immeuble",
+      title: "2. Facility Management",
+      image: "/images/facility_management_hero.jpeg",
+      alt: "Facility Management - Entretien, maintenance et gestion de bâtiments",
+      subtitle: "La gestion complète de votre maison, de votre bureau ou de votre immeuble.",
+      features: [
+        "Entretien & maintenance : électricité, plomberie, climatisation, propreté, réservoirs",
+        "Projets & chantiers : suivi de travaux, rénovations, solaire & vidéosurveillance",
+        "Gestion immobilière & patrimoine : suivi des biens et loyers pour propriétaires",
+        "Mise en exploitation, aménagement et déménagement clé en main",
+      ],
+      ctaText: "Demander un diagnostic",
+      highlight: true,
+    },
+    {
+      id: "evenementiel",
+      slug: "evenementiel",
+      number: "03",
+      icon: <Calendar className="w-5 h-5 text-blue-600" />,
+      tag: "Réceptions & Moments Clés",
+      title: "3. Planification Événementielle",
+      image: "/images/planification_event.jpeg",
+      alt: "Planification Événementielle BAMS - Coordination de réceptions et séminaires",
+      subtitle: "Orchestration clé en main de vos mariages, réceptions de prestige, anniversaires et séminaires.",
+      features: [
+        "Conception, scénographie et direction artistique de l'événement",
+        "Sélection et supervision de tous les prestataires (traiteurs, sonorisation, déco)",
+        "Régie générale et présence d'un coordinateur dédié le Jour J",
+      ],
+      ctaText: "Planifier un événement",
+      highlight: false,
+    },
+  ];
 
   return (
     <section id="offres" className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-white">
       
       {/* Section Header */}
-      <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 space-y-2.5">
-        <span className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
-          Domaines d&apos;Expertise BAMS
+      <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 space-y-3">
+        <span className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-blue-600 bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
+          Les 3 Piliers BAMS
         </span>
         <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900">
-          Trois grandes offres. Une excellence opérationnelle sans faille.
+          Trois solutions claires. Un interlocuteur unique.
         </h2>
         <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl mx-auto">
-          Sélectionnez un pilier ci-dessous pour découvrir le périmètre d&apos;intervention BAMS et demander un diagnostic ou une prise en charge sur-mesure.
+          Découvrez en un coup d&apos;œil nos domaines d&apos;intervention. Aucun forfait imposé : nous adaptons chaque programme à vos besoins précis.
         </p>
       </div>
 
-      {/* Navigation Tabs - Adaptive Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 mb-6 sm:mb-10 max-w-4xl mx-auto">
-        {OFFERS_DATA.map((offer) => {
-          const isActive = activeTab === offer.id;
-          return (
-            <button
-              key={offer.id}
-              onClick={() => setActiveTab(offer.id)}
-              className={`flex items-center justify-center space-x-2 px-3 sm:px-4 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl font-bold text-xs sm:text-sm transition-all duration-200 border ${
-                isActive
-                  ? "bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-600/20"
-                  : "bg-white text-slate-700 border-slate-200 hover:border-blue-400 hover:text-blue-600"
-              }`}
-            >
-              <span className={isActive ? "text-white" : "text-blue-600"}>
-                {getIcon(offer.id)}
-              </span>
-              <span className="truncate">{offer.title}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Active Offer Detail Container (Two-column layout on Desktop) */}
-      <div className="bg-slate-50/80 border border-slate-200 rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 shadow-sm relative overflow-hidden space-y-8">
-        
-        {/* Top Header of Active Offer */}
-        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 sm:gap-6 pb-6 border-b border-slate-200">
-          <div>
-            <span className="text-[10px] sm:text-xs font-bold text-blue-700 uppercase tracking-widest bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-200">
-              {activeOffer.badge}
-            </span>
-            <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-slate-900 mt-2">
-              {activeOffer.title}
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl font-medium">
-              {activeOffer.subtitle}
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto shrink-0">
-            <Link
-              href={`/offres/${getOfferSlug(activeOffer.id)}`}
-              className="w-full sm:w-auto bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-bold text-xs px-4 py-2.5 sm:py-3 rounded-xl shadow-sm transition-all flex items-center justify-center space-x-1.5"
-            >
-              <span>Page détaillée</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-
-            <Link
-              href={`/demande?offre=${activeOffer.id}`}
-              className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-5 py-2.5 sm:py-3 rounded-xl shadow-md shadow-blue-600/20 transition-all flex items-center justify-center space-x-2"
-            >
-              <span>Demander un diagnostic</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        </div>
-
-        {/* 2-Column Content: Subservices on Left (7 cols), Well-Proportioned Photo on Right (5 cols) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* Left Column: Subservices Cards */}
-          <div className="lg:col-span-7">
-            <div className={`grid grid-cols-1 ${activeOffer.subServices.length >= 4 ? 'sm:grid-cols-2' : 'sm:grid-cols-1'} gap-4`}>
-              {activeOffer.subServices.map((sub, idx) => (
-                <div
-                  key={idx}
-                  className="p-5 bg-white border border-slate-200 rounded-2xl space-y-3 hover:border-blue-400 hover:shadow-md transition-all group flex flex-col justify-between"
-                >
-                  <div className="space-y-2">
-                    <span className="text-[10px] font-mono font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-100">
-                      0{idx + 1}
-                    </span>
-                    <h4 className="text-sm font-black text-slate-900 group-hover:text-blue-600 transition-colors">
-                      {sub.title}
-                    </h4>
-                    <p className="text-xs text-slate-600 leading-relaxed">
-                      {sub.description}
-                    </p>
-                  </div>
-
-                  <div className="pt-2 border-t border-slate-100 space-y-1.5">
-                    {sub.features.map((feat, fIdx) => (
-                      <div key={fIdx} className="flex items-center space-x-2 text-[11px] text-slate-700">
-                        <CheckCircle className="w-3 h-3 text-blue-600 shrink-0" />
-                        <span>{feat}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Right Column: Full-Height, Natural Aspect Ratio Visual Card */}
-          <div className="lg:col-span-5 w-full">
-            <div className="bg-white border border-slate-200 rounded-3xl p-4 shadow-md space-y-3">
+      {/* 3 Pillars Grid with ENORMOUS, High-Resolution Photos */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+        {pillars.map((pillar) => (
+          <div
+            key={pillar.id}
+            className={`rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 group ${
+              pillar.highlight
+                ? "bg-white border-2 border-blue-600 shadow-xl lg:-translate-y-2"
+                : "bg-slate-50 border border-slate-200 shadow-sm hover:border-blue-400 hover:shadow-lg"
+            }`}
+          >
+            {/* Top Container: Enormous Photo */}
+            <div className="relative aspect-[16/11] w-full overflow-hidden bg-slate-200">
+              <Image
+                src={pillar.image}
+                alt={pillar.alt}
+                fill
+                className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                sizes="(max-width: 1024px) 100vw, 33vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
               
-              {/* Optional Visual Switcher for Facility Management */}
-              {activeTab === "facility_management" && (
-                <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl text-[11px] font-bold">
-                  <button
-                    onClick={() => setFacilityVisualTab("recurrent")}
-                    className={`flex-1 py-1.5 px-2 rounded-lg transition-all flex items-center justify-center gap-1 ${
-                      facilityVisualTab === "recurrent"
-                        ? "bg-white text-blue-700 shadow-sm"
-                        : "text-slate-600 hover:text-slate-900"
-                    }`}
-                  >
-                    <Wrench className="w-3 h-3" />
-                    <span>Maintenance</span>
-                  </button>
-                  <button
-                    onClick={() => setFacilityVisualTab("building")}
-                    className={`flex-1 py-1.5 px-2 rounded-lg transition-all flex items-center justify-center gap-1 ${
-                      facilityVisualTab === "building"
-                        ? "bg-white text-blue-700 shadow-sm"
-                        : "text-slate-600 hover:text-slate-900"
-                    }`}
-                  >
-                    <Building className="w-3 h-3" />
-                    <span>Immeuble</span>
-                  </button>
-                </div>
-              )}
-
-              {/* Natural Aspect Ratio Photo Container - Heads fully visible! */}
-              <div className={`relative ${visual.aspect} w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-sm`}>
-                <Image
-                  src={visual.src}
-                  alt={visual.alt}
-                  fill
-                  className="object-cover object-top"
-                  sizes="(max-width: 1024px) 100vw, 500px"
-                />
-              </div>
-
-              {/* Clean, Bright Caption & Details */}
-              <div className="space-y-1.5 pt-1">
-                <span className="text-[10px] font-extrabold uppercase text-blue-600 tracking-wider block">
-                  {visual.tag}
+              {/* Badge Overlay */}
+              <div className="absolute top-4 left-4 flex items-center space-x-2">
+                <span className="bg-white/95 backdrop-blur-sm px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider text-slate-900 shadow-sm">
+                  Pilier {pillar.number}
                 </span>
-                <h4 className="text-sm font-black text-slate-900">
-                  {visual.title}
-                </h4>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  {visual.caption}
-                </p>
+                <span className="bg-blue-600/90 text-white px-2.5 py-1 rounded-full text-[10px] font-bold">
+                  {pillar.tag}
+                </span>
               </div>
 
-              <div className="pt-2 border-t border-slate-100">
+              {/* Title on Image bottom */}
+              <div className="absolute bottom-3 left-4 right-4 text-white">
+                <h3 className="text-lg sm:text-xl font-black drop-shadow-sm">
+                  {pillar.title}
+                </h3>
+              </div>
+            </div>
+
+            {/* Content Body */}
+            <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5">
+              <div className="space-y-4">
+                <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
+                  {pillar.subtitle}
+                </p>
+
+                {/* Features Checklist */}
+                <div className="space-y-2.5 pt-2 border-t border-slate-200/80">
+                  {pillar.features.map((feat, fIdx) => (
+                    <div key={fIdx} className="flex items-start space-x-2.5 text-xs text-slate-700 leading-snug">
+                      <CheckCircle className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                      <span>{feat}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="pt-4 border-t border-slate-200/80 space-y-2.5">
                 <Link
-                  href={`/demande?offre=${activeOffer.id}`}
-                  className="w-full bg-slate-900 hover:bg-black text-white font-bold py-2.5 rounded-xl text-xs flex items-center justify-center space-x-1.5 transition-colors"
+                  href={`/demande?offre=${pillar.id}`}
+                  className={`w-full py-3 px-4 rounded-xl font-bold text-xs flex items-center justify-center space-x-2 transition-all shadow-sm ${
+                    pillar.highlight
+                      ? "bg-blue-600 hover:bg-blue-700 text-white shadow-blue-600/25"
+                      : "bg-slate-900 hover:bg-black text-white"
+                  }`}
                 >
-                  <span>Demander un diagnostic personnalisé ➔</span>
+                  <span>{pillar.ctaText}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+
+                <Link
+                  href={`/offres/${pillar.slug}`}
+                  className="w-full py-2 text-center text-xs font-bold text-slate-500 hover:text-blue-600 transition-colors block"
+                >
+                  Découvrir tous les détails ➔
                 </Link>
               </div>
-
             </div>
           </div>
-
-        </div>
-
+        ))}
       </div>
 
     </section>

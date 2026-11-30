@@ -22,8 +22,8 @@ import { BAMS_INFO, FACILITY_MANAGEMENT_DATA } from "@/lib/constants";
 import { buildWhatsAppUrl } from "@/lib/utils";
 
 export const metadata = {
-  title: "Facility Management BAMS — Gestion complète maison, bureau, immeuble au Bénin",
-  description: "Le Facility Management BAMS prend en charge l'entretien, les chantiers, la gestion immobilière et l'aménagement de votre cadre de vie ou de travail au Bénin.",
+  title: "Facility Management — Gestion complète maison, bureau, immeuble au Bénin | BAMS",
+  description: "Le Facility Management prend en charge l'entretien, les chantiers, la gestion immobilière et l'aménagement de votre cadre de vie ou de travail au Bénin.",
 };
 
 export default function FacilityManagementPage() {
@@ -51,11 +51,11 @@ export default function FacilityManagementPage() {
         <div className="space-y-4 max-w-4xl">
           <div className="inline-flex items-center space-x-2 bg-blue-50 border border-blue-200 text-blue-900 text-[11px] sm:text-xs font-bold px-3.5 py-1.5 rounded-full">
             <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
-            <span>Offre Pilier N°2 — Facility Management BAMS</span>
+            <span>Offre Pilier N°2 — Facility Management</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.15]">
-            Facility Management BAMS
+            Facility Management
           </h1>
 
           <p className="text-xl sm:text-2xl font-bold text-blue-600">
@@ -67,7 +67,7 @@ export default function FacilityManagementPage() {
         <div className="relative rounded-3xl overflow-hidden border border-slate-200 aspect-[16/10] sm:aspect-[21/10] w-full shadow-lg">
           <Image
             src="/images/facility_management_hero.jpeg"
-            alt="Facility Management BAMS - Gestion d'immeuble et maintenance au Bénin"
+            alt="Facility Management - Gestion d'immeuble et maintenance au Bénin"
             fill
             priority
             className="object-cover object-top"

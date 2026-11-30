@@ -33,13 +33,13 @@ export function Hero() {
 
             {/* Main Heading */}
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.15] text-slate-900">
-              Un seul contact. <br />
-              <span className="text-blue-600">Plusieurs solutions</span> pour votre environnement.
+              Un seul contact, <br />
+              <span className="text-blue-600">plusieurs solutions.</span>
             </h1>
 
             {/* Subtitle with Conciergerie, Facility Management & Événementiel */}
             <p className="text-sm sm:text-base lg:text-lg text-slate-600 max-w-2xl font-normal leading-relaxed">
-              Le temps est devenu un luxe. Nous vous aidons à le retrouver. Que ce soit de la <strong className="text-slate-900 font-bold">Conciergerie &amp; Assistance</strong>, du <strong className="text-blue-600 font-bold">Facility Management BAMS</strong> (gestion de votre maison, bureau ou immeuble) ou de la <strong className="text-slate-900 font-bold">Planification Événementielle</strong>, BAMS prend soin de votre cadre au quotidien.
+              Le temps est devenu un luxe. Nous vous aidons à le retrouver. Que ce soit de la <strong className="text-slate-900 font-bold">Conciergerie &amp; Assistance</strong>, du <strong className="text-blue-600 font-bold">Facility Management</strong> (gestion de votre maison, bureau ou immeuble) ou de la <strong className="text-slate-900 font-bold">Planification Événementielle</strong>, BAMS prend soin de votre cadre au quotidien.
             </p>
 
             {/* Call Center Info Bar */}
@@ -128,7 +128,7 @@ export function Hero() {
               <div className="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden bg-slate-100">
                 <Image
                   src="/images/facility_management_hero.jpeg"
-                  alt="Facility Management BAMS - Gestion de vos locaux et immeubles"
+                  alt="Facility Management - Gestion de vos locaux et immeubles"
                   fill
                   priority
                   className="object-cover object-top transform hover:scale-105 transition-transform duration-700"

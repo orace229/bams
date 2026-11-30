@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { intakeSchema } from "@/lib/validations/intake-schema";
 import { supabase } from "@/lib/supabase/client";
+import { addStoredRequest } from "@/lib/requests-store";
 
 export async function POST(req: Request) {
   try {
@@ -34,6 +35,21 @@ export async function POST(req: Request) {
     console.log(
       `[BAMS CALL CENTER] Nouvelle demande reçue -> Ref: ${ref_id} | Client: ${client_name} (${client_phone}) | Catégorie: ${category} | Urgence: ${urgency}`
     );
+
+    // Store in local store for immediate access on Admin Dashboard
+    addStoredRequest({
+      ref_id,
+      category,
+      description,
+      urgency,
+      location,
+      client_name,
+      client_phone,
+      client_email: client_email || null,
+      preferred_contact,
+      status: "pending",
+      created_at: timestamp,
+    });
 
     // =========================================================================
     // OPTION A : ALERTE INSTANTANÉE CALL CENTER & GROUPE WHATSAPP INTERNE

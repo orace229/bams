@@ -27,8 +27,8 @@ export function FAQSection() {
       a: "Dès que vous soumettez votre demande sur la plateforme ou sur WhatsApp, un coordinateur BAMS vous répond sous 30 minutes pour qualifier le besoin, définir le périmètre et vous proposer une solution chiffrée."
     },
     {
-      q: "En quoi consiste le Facility Management BAMS et comment est calculé le budget ?",
-      a: "Le Facility Management BAMS consiste à prendre soin de votre cadre de vie ou de travail (maison, bureau, immeuble) : entretien quotidien, projets/chantiers, gestion immobilière et aménagement. Notre carte n’est pas un forfait imposé : votre budget repose sur les honoraires de gestion BAMS, les prestations prévues à votre programme personnalisé et les dépenses exceptionnelles que vous approuvez avant engagement."
+      q: "En quoi consiste le Facility Management et comment est calculé le budget ?",
+      a: "Le Facility Management consiste à prendre soin de votre cadre de vie ou de travail (maison, bureau, immeuble) : entretien quotidien, projets/chantiers, gestion immobilière et aménagement. Notre carte n’est pas un forfait imposé : votre budget repose sur les honoraires de gestion BAMS, les prestations prévues à votre programme personnalisé et les dépenses exceptionnelles que vous approuvez avant engagement."
     },
     {
       q: "Comment BAMS sélectionne-t-il ses prestataires et techniciens ?",
