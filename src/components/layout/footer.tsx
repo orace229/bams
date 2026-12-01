@@ -51,15 +51,17 @@ export function Footer() {
           </ul>
         </div>
 
-        {/* Col 4: Processus & Intake */}
+        {/* Col 4: Processus & Pages */}
         <div className="space-y-3">
           <h4 className="text-sm font-black text-slate-900 uppercase tracking-wider">Navigation</h4>
           <ul className="space-y-2 text-slate-600 font-medium">
-            <li><Link href="/" className="hover:text-blue-600 transition-colors">Page d&apos;accueil</Link></li>
+            <li><Link href="/" className="hover:text-blue-600 transition-colors">Accueil</Link></li>
             <li><Link href="/comment-ca-marche" className="hover:text-blue-600 transition-colors">Comment ça marche</Link></li>
-            <li><Link href="/demande" className="hover:text-blue-600 transition-colors font-bold text-blue-600">Déposer une demande</Link></li>
-            <li><Link href="/contact" className="hover:text-blue-600 transition-colors">Call Center 24/7</Link></li>
-            <li><Link href="/admin" className="hover:text-blue-600 transition-colors text-slate-500">Connexion Admin</Link></li>
+            <li><Link href="/suivi" className="hover:text-blue-600 transition-colors">Suivi de dossier</Link></li>
+            <li><Link href="/faq" className="hover:text-blue-600 transition-colors">FAQ &amp; Réponses</Link></li>
+            <li><Link href="/demande" className="hover:text-blue-600 transition-colors font-bold text-blue-600">Déposer un besoin</Link></li>
+            <li><Link href="/contact" className="hover:text-blue-600 transition-colors">Contact direct</Link></li>
+            <li><Link href="/admin" className="hover:text-blue-600 transition-colors text-slate-400">Accès Admin</Link></li>
           </ul>
         </div>
 

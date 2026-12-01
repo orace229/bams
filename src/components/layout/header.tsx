@@ -130,11 +130,14 @@ export function Header() {
           <Link href="/comment-ca-marche" className="hover:text-blue-600 transition-colors">
             Comment ça marche
           </Link>
-          <Link href="/demande" className="hover:text-blue-600 transition-colors">
-            Déposer une demande
+          <Link href="/suivi" className="hover:text-blue-600 transition-colors">
+            Suivi dossier
+          </Link>
+          <Link href="/faq" className="hover:text-blue-600 transition-colors">
+            FAQ
           </Link>
           <Link href="/contact" className="hover:text-blue-600 transition-colors">
-            Contact Call Center
+            Contact
           </Link>
         </nav>
 
@@ -229,6 +232,24 @@ export function Header() {
               className="py-2.5 px-3 rounded-xl hover:bg-slate-50 border-b border-slate-100 flex items-center justify-between"
             >
               <span>Comment ça marche</span>
+              <span className="text-slate-400 text-xs">➔</span>
+            </Link>
+
+            <Link
+              href="/suivi"
+              onClick={() => setMobileMenuOpen(false)}
+              className="py-2.5 px-3 rounded-xl hover:bg-slate-50 border-b border-slate-100 flex items-center justify-between"
+            >
+              <span>Suivi de dossier</span>
+              <span className="text-slate-400 text-xs">➔</span>
+            </Link>
+
+            <Link
+              href="/faq"
+              onClick={() => setMobileMenuOpen(false)}
+              className="py-2.5 px-3 rounded-xl hover:bg-slate-50 border-b border-slate-100 flex items-center justify-between"
+            >
+              <span>FAQ &amp; Réponses</span>
               <span className="text-slate-400 text-xs">➔</span>
             </Link>
 
