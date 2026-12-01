@@ -20,9 +20,8 @@ export function FloatingCallButton() {
         <div className="mb-3 bg-white border border-slate-200 rounded-2xl p-4 shadow-2xl w-72 sm:w-80 space-y-3 animate-in fade-in slide-in-from-bottom-2 duration-200">
           <div className="flex items-center justify-between pb-2 border-b border-slate-100">
             <div className="flex items-center space-x-2">
-              <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
               <span className="text-xs font-black text-slate-900 uppercase tracking-wider">
-                Call Center BAMS
+                Assistance Directe BAMS
               </span>
             </div>
             <button
@@ -82,10 +81,7 @@ export function FloatingCallButton() {
           <Headphones className="w-4 h-4" />
         </div>
         <div className="text-left">
-          <div className="flex items-center space-x-1.5">
-            <span className="text-xs font-black tracking-wide">Call Center</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-ping" />
-          </div>
+          <span className="text-xs font-black tracking-wide block">Assistance BAMS</span>
           <span className="block text-[10px] text-slate-300 font-mono leading-none mt-0.5">
             {BAMS_INFO.phoneDisplay}
           </span>

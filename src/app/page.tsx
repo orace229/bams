@@ -6,14 +6,14 @@ import { CtaBanner } from "@/components/home/cta-banner";
 
 export default function Home() {
   return (
-    <div className="space-y-6 sm:space-y-10">
+    <div className="w-full">
       {/* 1. Entrée d'accueil avec slogan & visuel fort */}
       <Hero />
 
-      {/* 2. Les 3 grands piliers de services */}
+      {/* 2. Les 3 grands piliers de services en grands bandeaux horizontaux */}
       <ServicesGrid />
 
-      {/* 3. Galerie des réalisations sur le terrain */}
+      {/* 3. Galerie des réalisations sur le terrain en flux éditorial */}
       <VisualGallery />
 
       {/* 4. Pourquoi choisir BAMS */}

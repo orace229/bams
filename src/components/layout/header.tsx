@@ -49,8 +49,8 @@ export function Header() {
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3.5 flex items-center justify-between">
         
         {/* Brand Logo & Name */}
-        <Link href="/" className="flex items-center space-x-2.5 sm:space-x-3.5 group shrink-0">
-          <div className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white p-1 border border-slate-200 shadow-sm flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform shrink-0">
+        <Link href="/" className="flex items-center space-x-3 group shrink-0">
+          <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white p-1 border border-slate-200 shadow-sm flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform shrink-0">
             <Image
               src="/bams-logo.png"
               alt="Logo BAMS Bénin"
@@ -61,15 +61,10 @@ export function Header() {
             />
           </div>
           <div>
-            <div className="flex items-center gap-1.5">
-              <span className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 leading-none">
-                BAMS
-              </span>
-              <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-extrabold bg-blue-50 text-blue-700 border border-blue-200">
-                OFFICIEL
-              </span>
-            </div>
-            <span className="block text-[9px] sm:text-[11px] font-bold text-slate-500 uppercase tracking-wider mt-0.5">
+            <span className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 leading-none block">
+              BAMS
+            </span>
+            <span className="block text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase tracking-wider mt-0.5">
               Bénin Assistance Multi Services
             </span>
           </div>
