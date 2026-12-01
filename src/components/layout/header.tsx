@@ -3,59 +3,68 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { MessageSquare, PhoneCall, Menu, X, Headphones, ChevronDown, Shield } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { MessageSquare, Phone, Menu, X, ChevronDown } from "lucide-react";
 import { BAMS_INFO } from "@/lib/constants";
 import { buildWhatsAppUrl } from "@/lib/utils";
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [offersDropdownOpen, setOffersDropdownOpen] = useState(false);
+  const pathname = usePathname();
 
   const directWhatsAppUrl = buildWhatsAppUrl(
     BAMS_INFO.whatsappPhone,
-    "Bonjour BAMS Call Center, je vous contacte depuis la plateforme web pour une demande d'assistance."
+    "Bonjour BAMS, je vous contacte depuis le site web."
   );
 
+  const navLinks = [
+    { href: "/", label: "Accueil" },
+    { href: "/comment-ca-marche", label: "Comment ça marche" },
+    { href: "/suivi", label: "Suivi de dossier" },
+    { href: "/faq", label: "FAQ" },
+    { href: "/contact", label: "Contact" },
+  ];
+
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm transition-colors">
+    <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200">
       
-      {/* Top Announcement Bar - Responsive Mobile / Desktop */}
-      <div className="bg-slate-900 text-white py-1.5 px-3 sm:px-4 text-xs font-medium">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-1 sm:gap-2">
+      {/* Top Bar Minimaliste */}
+      <div className="bg-slate-900 text-white text-[11px] sm:text-xs py-2 px-4">
+        <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <span className="bg-blue-600 text-white font-black px-1.5 py-0.5 rounded text-[10px] uppercase tracking-wider">
-              BÉNIN 🇧🇯
-            </span>
-            <span className="hidden sm:inline text-slate-200 font-semibold text-[11px] sm:text-xs">
-              « {BAMS_INFO.tagline} »
-            </span>
-            <span className="sm:hidden text-slate-200 text-[11px]">Un seul contact.</span>
+            <span className="font-bold text-slate-200">Bénin 🇧🇯</span>
+            <span className="text-slate-500">•</span>
+            <span className="text-slate-300 font-medium">« Un seul contact, plusieurs solutions. »</span>
           </div>
           
-          <div className="flex items-center space-x-2 sm:space-x-3 text-slate-300">
-            <span className="hidden md:inline text-[11px] text-slate-400">Call Center 24/7 :</span>
-            <a 
-              href={`tel:${BAMS_INFO.phone}`} 
-              className="flex items-center space-x-1 hover:text-blue-300 transition-colors font-black text-white text-[11px] sm:text-xs tracking-wide"
+          <div className="flex items-center space-x-4">
+            <a
+              href={`tel:${BAMS_INFO.phone}`}
+              className="flex items-center space-x-1.5 text-white hover:text-blue-300 transition-colors font-bold"
             >
-              <PhoneCall className="w-3 h-3 text-blue-400 shrink-0" />
+              <Phone className="w-3 h-3 text-blue-400" />
               <span>{BAMS_INFO.phoneDisplay}</span>
             </a>
           </div>
         </div>
       </div>
 
-      {/* Main Navbar */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3.5 flex items-center justify-between">
+      {/* Main Navigation Bar */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
         
         {/* Brand Logo & Name */}
-        <Link href="/" className="flex items-center space-x-3 group shrink-0">
-          <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white p-1 border border-slate-200 shadow-sm flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform shrink-0">
+        <Link 
+          href="/" 
+          onClick={() => setMobileMenuOpen(false)}
+          className="flex items-center space-x-3 group shrink-0"
+        >
+          <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white p-1 border border-slate-200 shadow-sm flex items-center justify-center overflow-hidden">
             <Image
               src="/bams-logo.png"
               alt="Logo BAMS Bénin"
-              width={48}
-              height={48}
+              width={44}
+              height={44}
               className="object-contain w-full h-full"
               priority
             />
@@ -64,237 +73,235 @@ export function Header() {
             <span className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 leading-none block">
               BAMS
             </span>
-            <span className="block text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase tracking-wider mt-0.5">
+            <span className="block text-[9px] sm:text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-0.5">
               Bénin Assistance Multi Services
             </span>
           </div>
         </Link>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center space-x-6 xl:space-x-8 text-sm font-bold text-slate-700">
-          <Link href="/" className="hover:text-blue-600 transition-colors">
+        {/* Desktop Links (affichés dès 900px pour éviter les ruptures) */}
+        <nav className="hidden md:flex items-center space-x-6 lg:space-x-8 text-xs lg:text-sm font-bold text-slate-700">
+          <Link
+            href="/"
+            className={`transition-colors hover:text-blue-600 ${pathname === "/" ? "text-blue-600" : ""}`}
+          >
             Accueil
           </Link>
 
-          {/* Dropdown Offres */}
-          <div className="relative" onMouseLeave={() => setOffersDropdownOpen(false)}>
+          {/* Menu déroulant Offres */}
+          <div 
+            className="relative" 
+            onMouseEnter={() => setOffersDropdownOpen(true)}
+            onMouseLeave={() => setOffersDropdownOpen(false)}
+          >
             <button
               onClick={() => setOffersDropdownOpen(!offersDropdownOpen)}
-              onMouseEnter={() => setOffersDropdownOpen(true)}
-              className="flex items-center space-x-1 hover:text-blue-600 transition-colors focus:outline-none"
+              className="flex items-center space-x-1 transition-colors hover:text-blue-600 focus:outline-none"
             >
-              <span>Nos 3 Offres</span>
-              <ChevronDown className="w-4 h-4" />
+              <span>Nos Services</span>
+              <ChevronDown className="w-3.5 h-3.5 opacity-60" />
             </button>
 
             {offersDropdownOpen && (
-              <div className="absolute top-full left-0 w-64 bg-white border border-slate-200 rounded-2xl shadow-xl py-2 mt-2 z-50">
+              <div className="absolute top-full left-0 w-64 bg-white border border-slate-200 rounded-2xl shadow-xl py-2 mt-1 z-50 animate-in fade-in duration-150">
                 <Link
                   href="/offres/conciergerie"
                   onClick={() => setOffersDropdownOpen(false)}
-                  className="block px-4 py-2.5 text-xs font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-600"
+                  className="block px-4 py-2.5 text-xs font-semibold text-slate-800 hover:bg-slate-50 hover:text-blue-600"
                 >
-                  ✨ 1. Conciergerie &amp; Assistance
+                  1. Conciergerie &amp; Assistance
                 </Link>
                 <Link
                   href="/offres/facility-management"
                   onClick={() => setOffersDropdownOpen(false)}
-                  className="block px-4 py-2.5 text-xs font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-600"
+                  className="block px-4 py-2.5 text-xs font-semibold text-slate-800 hover:bg-slate-50 hover:text-blue-600"
                 >
-                  🏢 2. Facility Management
+                  2. Facility Management
                 </Link>
                 <Link
                   href="/offres/evenementiel"
                   onClick={() => setOffersDropdownOpen(false)}
-                  className="block px-4 py-2.5 text-xs font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-600"
+                  className="block px-4 py-2.5 text-xs font-semibold text-slate-800 hover:bg-slate-50 hover:text-blue-600"
                 >
-                  🎉 3. Planification Événementielle
+                  3. Planification Événementielle
                 </Link>
-                <div className="border-t border-slate-100 my-1"></div>
+                <div className="border-t border-slate-100 my-1" />
                 <Link
                   href="/offres"
                   onClick={() => setOffersDropdownOpen(false)}
-                  className="block px-4 py-2 text-[11px] font-bold text-blue-600 hover:bg-blue-50"
+                  className="block px-4 py-2 text-[11px] font-bold text-blue-600 hover:bg-slate-50"
                 >
-                  Voir la vue d&apos;ensemble ➔
+                  Voir tout le catalogue
                 </Link>
               </div>
             )}
           </div>
 
-          <Link href="/comment-ca-marche" className="hover:text-blue-600 transition-colors">
+          <Link
+            href="/comment-ca-marche"
+            className={`transition-colors hover:text-blue-600 ${pathname === "/comment-ca-marche" ? "text-blue-600" : ""}`}
+          >
             Comment ça marche
           </Link>
-          <Link href="/suivi" className="hover:text-blue-600 transition-colors">
+
+          <Link
+            href="/suivi"
+            className={`transition-colors hover:text-blue-600 ${pathname === "/suivi" ? "text-blue-600" : ""}`}
+          >
             Suivi dossier
           </Link>
-          <Link href="/faq" className="hover:text-blue-600 transition-colors">
+
+          <Link
+            href="/faq"
+            className={`transition-colors hover:text-blue-600 ${pathname === "/faq" ? "text-blue-600" : ""}`}
+          >
             FAQ
           </Link>
-          <Link href="/contact" className="hover:text-blue-600 transition-colors">
+
+          <Link
+            href="/contact"
+            className={`transition-colors hover:text-blue-600 ${pathname === "/contact" ? "text-blue-600" : ""}`}
+          >
             Contact
           </Link>
         </nav>
 
-        {/* Action CTAs */}
-        <div className="flex items-center space-x-2 sm:space-x-3">
+        {/* Action Buttons à droite */}
+        <div className="flex items-center space-x-3">
           <a
             href={directWhatsAppUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:flex items-center space-x-1.5 bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-300 px-3.5 py-2 rounded-xl font-bold text-xs transition-all shadow-sm"
+            className="hidden sm:inline-flex items-center space-x-1.5 text-slate-700 hover:text-emerald-600 font-bold text-xs px-3 py-2 rounded-xl border border-slate-200 hover:border-emerald-300 transition-colors"
           >
-            <MessageSquare className="w-3.5 h-3.5 text-blue-600" />
+            <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
             <span>WhatsApp</span>
           </a>
 
           <Link
-            href="/admin"
-            title="Espace Administrateur"
-            className="hidden sm:flex items-center space-x-1 text-slate-500 hover:text-blue-600 px-2.5 py-2 rounded-xl hover:bg-slate-50 transition-colors"
-          >
-            <Shield className="w-3.5 h-3.5" />
-            <span className="text-[11px] font-bold">Admin</span>
-          </Link>
-
-          <Link
             href="/demande"
-            className="bg-blue-600 hover:bg-blue-700 text-white px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl font-bold text-xs shadow-md shadow-blue-600/20 transition-all hover:shadow-lg whitespace-nowrap"
+            className="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-all shadow-sm"
           >
             Déposer un besoin
           </Link>
 
-          {/* Mobile menu toggle button (Touch-friendly 44px min target) */}
+          {/* Bouton Hamburger mobile sobre */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2.5 rounded-xl text-slate-800 hover:bg-slate-100 transition-colors focus:outline-none"
-            aria-label="Menu Mobile"
+            className="md:hidden p-2 rounded-xl text-slate-800 hover:bg-slate-100 transition-colors"
+            aria-label="Menu"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
 
       </div>
 
-      {/* Mobile Drawer Navigation (100% full-width responsive) */}
+      {/* Menu Mobile Sobre et Épuré (Pas d'émojis, pas de blocs criards) */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-slate-200 bg-white px-4 sm:px-6 py-5 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto">
-          <nav className="flex flex-col space-y-2.5 font-bold text-slate-800 text-sm">
+        <div className="md:hidden border-t border-slate-200 bg-white px-5 py-6 space-y-5 shadow-xl max-h-[80vh] overflow-y-auto">
+          <nav className="flex flex-col space-y-3 text-sm font-bold text-slate-800">
             <Link
               href="/"
               onClick={() => setMobileMenuOpen(false)}
-              className="py-2.5 px-3 rounded-xl hover:bg-slate-50 border-b border-slate-100 flex items-center justify-between"
+              className="py-2 border-b border-slate-100 hover:text-blue-600"
             >
-              <span>Accueil</span>
-              <span className="text-slate-400 text-xs">➔</span>
+              Accueil
             </Link>
 
-            <div className="py-2 px-3 bg-slate-50 rounded-xl space-y-2">
-              <span className="text-[11px] font-black uppercase tracking-wider text-slate-400 block">Nos 3 Grandes Offres</span>
-              <Link
-                href="/offres/conciergerie"
-                onClick={() => setMobileMenuOpen(false)}
-                className="block py-1.5 text-xs text-slate-700 hover:text-blue-600 font-semibold"
-              >
-                ✨ 1. Conciergerie &amp; Assistance
-              </Link>
-              <Link
-                href="/offres/facility-management"
-                onClick={() => setMobileMenuOpen(false)}
-                className="block py-1.5 text-xs text-slate-700 hover:text-blue-600 font-semibold"
-              >
-                🏢 2. Facility Management
-              </Link>
-              <Link
-                href="/offres/evenementiel"
-                onClick={() => setMobileMenuOpen(false)}
-                className="block py-1.5 text-xs text-slate-700 hover:text-blue-600 font-semibold"
-              >
-                🎉 3. Planification Événementielle
-              </Link>
-              <Link
-                href="/offres"
-                onClick={() => setMobileMenuOpen(false)}
-                className="block py-1.5 text-[11px] text-blue-600 font-extrabold"
-              >
-                Voir tout le catalogue ➔
-              </Link>
+            <div className="py-2 border-b border-slate-100 space-y-2">
+              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                Nos 3 Services
+              </span>
+              <div className="pl-2 space-y-2 text-xs font-semibold text-slate-700">
+                <Link
+                  href="/offres/conciergerie"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block hover:text-blue-600"
+                >
+                  1. Conciergerie &amp; Assistance
+                </Link>
+                <Link
+                  href="/offres/facility-management"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block hover:text-blue-600"
+                >
+                  2. Facility Management
+                </Link>
+                <Link
+                  href="/offres/evenementiel"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block hover:text-blue-600"
+                >
+                  3. Planification Événementielle
+                </Link>
+                <Link
+                  href="/offres"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block text-blue-600 font-bold pt-1"
+                >
+                  Voir toutes les offres
+                </Link>
+              </div>
             </div>
 
             <Link
               href="/comment-ca-marche"
               onClick={() => setMobileMenuOpen(false)}
-              className="py-2.5 px-3 rounded-xl hover:bg-slate-50 border-b border-slate-100 flex items-center justify-between"
+              className="py-2 border-b border-slate-100 hover:text-blue-600"
             >
-              <span>Comment ça marche</span>
-              <span className="text-slate-400 text-xs">➔</span>
+              Comment ça marche
             </Link>
 
             <Link
               href="/suivi"
               onClick={() => setMobileMenuOpen(false)}
-              className="py-2.5 px-3 rounded-xl hover:bg-slate-50 border-b border-slate-100 flex items-center justify-between"
+              className="py-2 border-b border-slate-100 hover:text-blue-600"
             >
-              <span>Suivi de dossier</span>
-              <span className="text-slate-400 text-xs">➔</span>
+              Suivi de dossier
             </Link>
 
             <Link
               href="/faq"
               onClick={() => setMobileMenuOpen(false)}
-              className="py-2.5 px-3 rounded-xl hover:bg-slate-50 border-b border-slate-100 flex items-center justify-between"
+              className="py-2 border-b border-slate-100 hover:text-blue-600"
             >
-              <span>FAQ &amp; Réponses</span>
-              <span className="text-slate-400 text-xs">➔</span>
-            </Link>
-
-            <Link
-              href="/demande"
-              onClick={() => setMobileMenuOpen(false)}
-              className="py-2.5 px-3 rounded-xl bg-blue-50 text-blue-700 font-black border border-blue-200 flex items-center justify-between"
-            >
-              <span>Formuler un besoin en ligne</span>
-              <span className="text-blue-600 text-xs">➔</span>
+              FAQ &amp; Réponses
             </Link>
 
             <Link
               href="/contact"
               onClick={() => setMobileMenuOpen(false)}
-              className="py-2.5 px-3 rounded-xl hover:bg-slate-50 flex items-center justify-between"
+              className="py-2 border-b border-slate-100 hover:text-blue-600"
             >
-              <span>Contact Call Center</span>
-              <span className="text-slate-400 text-xs">➔</span>
+              Contact
             </Link>
 
             <Link
               href="/admin"
               onClick={() => setMobileMenuOpen(false)}
-              className="py-2.5 px-3 rounded-xl hover:bg-slate-50 flex items-center justify-between text-slate-500 hover:text-blue-600 text-xs"
+              className="py-2 text-slate-400 hover:text-slate-700 text-xs"
             >
-              <span className="flex items-center space-x-1.5">
-                <Shield className="w-3.5 h-3.5 text-blue-600" />
-                <span>Espace Administrateur</span>
-              </span>
-              <span className="text-slate-400 text-xs">➔</span>
+              Accès Administrateur
             </Link>
           </nav>
 
           <div className="pt-2 flex flex-col gap-2">
             <a
               href={`tel:${BAMS_INFO.phone}`}
-              className="w-full flex items-center justify-center space-x-2 bg-slate-900 text-white py-3.5 rounded-xl font-bold text-xs shadow-sm"
+              className="w-full flex items-center justify-center space-x-2 bg-slate-900 text-white py-3 rounded-xl font-bold text-xs"
             >
-              <PhoneCall className="w-4 h-4 text-blue-400" />
-              <span>Appeler le Call Center ({BAMS_INFO.phoneDisplay})</span>
+              <Phone className="w-3.5 h-3.5 text-blue-400" />
+              <span>Appeler le {BAMS_INFO.phoneDisplay}</span>
             </a>
             <a
               href={directWhatsAppUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full flex items-center justify-center space-x-2 bg-blue-600 text-white py-3.5 rounded-xl font-bold text-xs shadow-md shadow-blue-600/20"
+              className="w-full flex items-center justify-center space-x-2 bg-emerald-600 text-white py-3 rounded-xl font-bold text-xs"
             >
-              <MessageSquare className="w-4 h-4" />
-              <span>WhatsApp Direct</span>
+              <MessageSquare className="w-3.5 h-3.5" />
+              <span>Échanger sur WhatsApp</span>
             </a>
           </div>
         </div>
