@@ -1,150 +1,109 @@
 import { NextResponse } from "next/server";
 import { intakeSchema } from "@/lib/validations/intake-schema";
-import { supabase } from "@/lib/supabase/client";
-import { addStoredRequest } from "@/lib/requests-store";
+import { createRequest } from "@/lib/requests-store";
+import { getClientIp, rateLimit } from "@/lib/rate-limit";
+import { BAMS_INFO } from "@/lib/constants";
+
+export const runtime = "nodejs";
+
+async function notifyTeam(payload: Record<string, string | null>, text: string): Promise<boolean> {
+  const url = process.env.INTERNAL_TEAM_WEBHOOK_URL;
+  if (!url || url.includes("your-webhook") || url.includes("placeholder")) return false;
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ event: "new_intake_request", ...payload, text, content: text }),
+      signal: AbortSignal.timeout(5000),
+    });
+    return res.ok;
+  } catch (err) {
+    console.error("[BAMS NOTIFICATION ERROR]", err);
+    return false;
+  }
+}
 
 export async function POST(req: Request) {
-  try {
-    const body = await req.json();
-
-    // Validate payload against Zod schema
-    const validationResult = intakeSchema.safeParse(body);
-
-    if (!validationResult.success) {
-      return NextResponse.json(
-        { error: "Payload invalide", details: validationResult.error.format() },
-        { status: 400 }
-      );
-    }
-
-    const {
-      ref_id,
-      category,
-      description,
-      urgency,
-      location,
-      client_name,
-      client_phone,
-      client_email,
-      preferred_contact,
-    } = body;
-
-    const timestamp = new Date().toISOString();
-
-    // Log internally for debugging / audit trace
-    console.log(
-      `[BAMS CALL CENTER] Nouvelle demande reçue -> Ref: ${ref_id} | Client: ${client_name} (${client_phone}) | Catégorie: ${category} | Urgence: ${urgency}`
-    );
-
-    // Store in local store for immediate access on Admin Dashboard
-    addStoredRequest({
-      ref_id,
-      category,
-      description,
-      urgency,
-      location,
-      client_name,
-      client_phone,
-      client_email: client_email || null,
-      preferred_contact,
-      status: "pending",
-      created_at: timestamp,
-    });
-
-    // =========================================================================
-    // OPTION A : ALERTE INSTANTANÉE CALL CENTER & GROUPE WHATSAPP INTERNE
-    // =========================================================================
-    const webhookUrl =
-      process.env.INTERNAL_TEAM_WEBHOOK_URL ||
-      process.env.BAMS_CALL_CENTER_WEBHOOK;
-
-    const alertMessage = `🚨 *NOUVELLE DEMANDE ENTRANTE — CALL CENTER BAMS*
-
-📋 *RÉFÉRENCE :* ${ref_id}
-👤 *Demandeur :* ${client_name}
-📞 *Téléphone :* ${client_phone}
-✉️ *Email :* ${client_email || "Non renseigné"}
-📍 *Zone :* ${location}
-🏷️ *Offre :* ${category}
-⚡ *Urgence :* ${urgency}
-💬 *Canal préféré :* ${preferred_contact}
-
-📝 *Description du besoin :*
-${description}
-
-⏱️ *Rappel :* Prise en charge et retour client sous 30 minutes max !`;
-
-    if (webhookUrl && !webhookUrl.includes("placeholder") && !webhookUrl.includes("your-webhook")) {
-      try {
-        await fetch(webhookUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            event: "new_intake_request",
-            ref_id,
-            client_name,
-            client_phone,
-            client_email,
-            category,
-            urgency,
-            location,
-            preferred_contact,
-            description,
-            timestamp,
-            text: alertMessage, // Compatible avec webhook WhatsApp/Slack/Telegram/Make
-            content: alertMessage,
-          }),
-        });
-        console.log(`[BAMS NOTIFICATION] Alerte Call Center transmise avec succès au Webhook.`);
-      } catch (webhookErr) {
-        console.error("[BAMS NOTIFICATION ERROR] Échec de transmission au webhook:", webhookErr);
-      }
-    }
-
-    // =========================================================================
-    // BASE DE DONNÉES SUPABASE (Si configurée)
-    // =========================================================================
-    if (
-      process.env.NEXT_PUBLIC_SUPABASE_URL &&
-      !process.env.NEXT_PUBLIC_SUPABASE_URL.includes("placeholder")
-    ) {
-      try {
-        const { error } = await supabase.from("bams_intakes").insert([
-          {
-            ref_id,
-            category,
-            description,
-            urgency,
-            location,
-            client_name,
-            client_phone,
-            client_email: client_email || null,
-            preferred_contact,
-            status: "pending",
-            created_at: timestamp,
-          },
-        ]);
-
-        if (error) {
-          console.error("[SUPABASE ERROR] Erreur enregistrement:", error);
-        }
-      } catch (dbErr) {
-        console.error("[DATABASE EXCEPTION]", dbErr);
-      }
-    }
-
-    return NextResponse.json({
-      success: true,
-      ref_id,
-      message: "Demande enregistrée et transmise au Call Center BAMS",
-      call_center_phone: "01 41 26 33 72",
-      timestamp,
-    });
-  } catch (err: any) {
-    console.error("Intake API Route Error:", err);
+  // 5 demandes par IP toutes les 10 minutes
+  if (!rateLimit(`intake:${getClientIp(req)}`, 5, 10 * 60 * 1000)) {
     return NextResponse.json(
-      { error: "Erreur serveur lors de la soumission de la demande" },
-      { status: 500 }
+      { error: "Trop de demandes envoyées. Réessayez dans quelques minutes ou appelez-nous directement." },
+      { status: 429 }
     );
   }
+
+  const body = await req.json().catch(() => null);
+  if (!body || typeof body !== "object") {
+    return NextResponse.json({ error: "Requête invalide" }, { status: 400 });
+  }
+
+  // Champ piège rempli = robot : on fait semblant d'accepter, sans rien enregistrer
+  if (typeof body.website === "string" && body.website.length > 0) {
+    return NextResponse.json({ success: true, ref_id: "BAMS-0000-000000" });
+  }
+
+  const parsed = intakeSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: "Certaines informations sont invalides.", details: parsed.error.flatten().fieldErrors },
+      { status: 400 }
+    );
+  }
+
+  const { website: _hp, client_email, service_type, ...rest } = parsed.data;
+  const record = { ...rest, client_email: client_email || null, service_type: service_type || null };
+
+  let ref_id: string | null = null;
+  try {
+    ref_id = await createRequest(record);
+  } catch (err) {
+    console.error("[INTAKE DB ERROR]", err);
+  }
+
+  const alertMessage = `🚨 *NOUVELLE DEMANDE — CALL CENTER BAMS*
+
+📋 *RÉFÉRENCE :* ${ref_id ?? "NON ENREGISTRÉE (erreur base de données)"}
+👤 *Demandeur :* ${record.client_name}
+📞 *Téléphone :* ${record.client_phone}
+✉️ *Email :* ${record.client_email || "Non renseigné"}
+📍 *Zone :* ${record.location}
+🏷️ *Offre :* ${record.category}
+⚡ *Urgence :* ${record.urgency}
+💬 *Canal préféré :* ${record.preferred_contact}
+
+📝 *Besoin :*
+${record.description}
+
+⏱️ Retour client sous 30 minutes max.`;
+
+  const notified = await notifyTeam(
+    {
+      ref_id,
+      client_name: record.client_name,
+      client_phone: record.client_phone,
+      client_email: record.client_email,
+      category: record.category,
+      urgency: record.urgency,
+      location: record.location,
+      preferred_contact: record.preferred_contact,
+      description: record.description,
+      timestamp: new Date().toISOString(),
+    },
+    alertMessage
+  );
+
+  // Base indisponible : si l'équipe a quand même été alertée, la demande n'est pas perdue
+  if (!ref_id) {
+    if (notified) {
+      return NextResponse.json({ success: true, ref_id: null, degraded: true });
+    }
+    return NextResponse.json(
+      {
+        error: `Votre demande n'a pas pu être enregistrée. Contactez-nous directement au ${BAMS_INFO.phoneDisplay} (WhatsApp ou appel).`,
+      },
+      { status: 503 }
+    );
+  }
+
+  return NextResponse.json({ success: true, ref_id });
 }

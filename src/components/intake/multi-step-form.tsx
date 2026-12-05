@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { intakeSchema, IntakeFormData } from "@/lib/validations/intake-schema";
-import { generateRefId, buildWhatsAppUrl } from "@/lib/utils";
+import { buildWhatsAppUrl } from "@/lib/utils";
 import { BAMS_INFO } from "@/lib/constants";
 import { 
   CheckCircle2, 
@@ -28,7 +28,8 @@ interface IntakeFormProps {
 
 export function MultiStepIntakeForm({ initialCategory }: IntakeFormProps) {
   const [submitting, setSubmitting] = useState<boolean>(false);
-  const [submittedData, setSubmittedData] = useState<(IntakeFormData & { ref_id: string }) | null>(null);
+  const [submittedData, setSubmittedData] = useState<(IntakeFormData & { ref_id: string | null }) | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
     register,
@@ -63,23 +64,30 @@ export function MultiStepIntakeForm({ initialCategory }: IntakeFormProps) {
 
   const onSubmit = async (data: IntakeFormData) => {
     setSubmitting(true);
-    const ref_id = generateRefId();
+    setSubmitError(null);
 
     try {
       const res = await fetch("/api/intake", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, ref_id }),
+        body: JSON.stringify(data),
       });
+      const result = await res.json().catch(() => ({}));
 
-      if (!res.ok) {
-        console.warn("Intake API returned non-OK status:", res.status);
+      if (!res.ok || !result.success) {
+        setSubmitError(
+          result.error ||
+            `L'envoi a échoué. Contactez-nous directement au ${BAMS_INFO.phoneDisplay} (appel ou WhatsApp).`
+        );
+        return;
       }
-      setSubmittedData({ ...data, ref_id });
+      // La référence est attribuée par le serveur ; null si seule l'alerte équipe est partie
+      setSubmittedData({ ...data, ref_id: result.ref_id ?? null });
     } catch (err) {
       console.error("Submission error:", err);
-      // Still set submitted data so the user gets their reference ID
-      setSubmittedData({ ...data, ref_id });
+      setSubmitError(
+        `Connexion impossible. Vérifiez votre réseau, ou contactez-nous au ${BAMS_INFO.phoneDisplay} (appel ou WhatsApp).`
+      );
     } finally {
       setSubmitting(false);
     }
@@ -135,8 +143,8 @@ export function MultiStepIntakeForm({ initialCategory }: IntakeFormProps) {
           {/* Récapitulatif simple et lisible */}
           <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200 text-left space-y-3 text-xs sm:text-sm">
             <div className="flex justify-between items-center border-b border-slate-200 pb-2.5">
-              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Référence de votre dossier :</span>
-              <span className="font-mono font-black text-blue-700 text-base">{submittedData.ref_id}</span>
+              <span className="text-xs font-bold text-slate-500">Référence de votre dossier :</span>
+              <span className="font-mono font-black text-blue-700 text-base">{submittedData.ref_id ?? "Communiquée par le Call Center"}</span>
             </div>
             <div className="space-y-1.5 text-slate-700 text-xs">
               <p><strong className="text-slate-900">Service :</strong> {getCategoryLabel(submittedData.category)}</p>
@@ -151,7 +159,7 @@ export function MultiStepIntakeForm({ initialCategory }: IntakeFormProps) {
             <a
               href={buildWhatsAppUrl(
                 BAMS_INFO.whatsappPhone,
-                `Bonjour BAMS,\n\nJe viens de soumettre ma demande sur le site (Dossier : *${submittedData.ref_id}*).\n\n- Nom : ${submittedData.client_name}\n- Service : ${getCategoryLabel(submittedData.category)}\n- Ville : ${getLocationLabel(submittedData.location)}\n- Besoin : ${submittedData.description}`
+                `Bonjour BAMS,\n\nJe viens de soumettre ma demande sur le site (Dossier : *${submittedData.ref_id ?? "en cours d'attribution"}*).\n\n- Nom : ${submittedData.client_name}\n- Service : ${getCategoryLabel(submittedData.category)}\n- Ville : ${getLocationLabel(submittedData.location)}\n- Besoin : ${submittedData.description}`
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -163,7 +171,7 @@ export function MultiStepIntakeForm({ initialCategory }: IntakeFormProps) {
 
             <div className="flex flex-col sm:flex-row gap-3">
               <a
-                href={`tel:${BAMS_INFO.phone}`}
+                href={`tel:${BAMS_INFO.phoneTel}`}
                 className="flex-1 bg-slate-900 hover:bg-black text-white font-bold py-3 px-4 rounded-xl transition-all flex items-center justify-center space-x-2 text-xs"
               >
                 <Phone className="w-4 h-4 text-blue-400" />
@@ -374,6 +382,22 @@ export function MultiStepIntakeForm({ initialCategory }: IntakeFormProps) {
               </div>
             </div>
           </div>
+
+          {/* Champ piège anti-robots (invisible pour les humains) */}
+          <input
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="hidden"
+            {...register("website")}
+          />
+
+          {submitError && (
+            <div role="alert" className="p-4 bg-red-50 border border-red-200 rounded-xl text-sm text-red-800 font-medium">
+              {submitError}
+            </div>
+          )}
 
           {/* Bouton de validation simple et direct */}
           <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">

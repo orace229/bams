@@ -43,7 +43,7 @@ export function UseCases() {
   return (
     <section className="py-14 sm:py-18 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-white">
       <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 space-y-3">
-        <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
+        <span className="text-xs font-bold text-blue-700 bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
           Des situations réelles
         </span>
         <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
@@ -69,7 +69,7 @@ export function UseCases() {
                 className="object-cover object-top"
                 sizes="(max-width: 768px) 100vw, 33vw"
               />
-              <div className="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm px-3 py-1 rounded-full border border-slate-200 text-[10px] font-bold uppercase tracking-wider text-slate-800 shadow-sm">
+              <div className="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm px-3 py-1 rounded-full border border-slate-200 text-[10px] font-bold text-slate-800 shadow-sm">
                 {item.tag}
               </div>
             </div>
@@ -82,14 +82,14 @@ export function UseCases() {
 
                 <div className="space-y-2.5 text-xs">
                   <div className="p-3.5 bg-white rounded-xl border border-slate-200 text-slate-600 space-y-1">
-                    <span className="text-[10px] font-extrabold uppercase text-slate-400 block tracking-wider">
+                    <span className="text-[10px] font-extrabold text-slate-400 block tracking-wider">
                       La difficulté courante :
                     </span>
                     <p className="leading-relaxed">{item.problem}</p>
                   </div>
 
                   <div className="p-3.5 bg-blue-50/70 rounded-xl border border-blue-200 text-slate-800 space-y-1">
-                    <div className="flex items-center space-x-1.5 text-blue-700 font-extrabold text-[10px] uppercase tracking-wider">
+                    <div className="flex items-center space-x-1.5 text-blue-700 font-extrabold text-[10px]">
                       <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 shrink-0" />
                       <span>Ce que fait BAMS :</span>
                     </div>

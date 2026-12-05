@@ -36,3 +36,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# base locale (ancienne version SQLite)
+src/data/
+*.db
+*.db-wal
+*.db-shm

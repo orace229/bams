@@ -3,34 +3,6 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 221.2 83.2% 53.3%; /* BAMS Royal Blue */
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 222.2 47.4% 11.2%; /* Black */
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
-
-    --radius: 1rem;
-  }
-}
-
-@layer base {
   * {
     @apply border-slate-200 box-border;
   }
@@ -39,22 +11,44 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-white text-slate-900 antialiased overflow-x-hidden min-h-screen;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    @apply bg-slate-50 text-slate-900 antialiased overflow-x-hidden min-h-screen;
+    font-feature-settings: "kern" 1, "liga" 1;
   }
+  /* Titres : police d'affichage, serrée, pour donner du caractère à tout le site */
+  h1, h2, h3 {
+    font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 3px solid #1B4BD1;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection { background: #1B4BD1; color: #fff; }
 }
 
-/* Custom scrollbar and touch ergonomics */
-::-webkit-scrollbar {
-  width: 8px;
+@layer utilities {
+  /* Signature BAMS : l'arche, écho du cercle du logo */
+  .arch { border-top-left-radius: 999px; border-top-right-radius: 999px; }
 }
-::-webkit-scrollbar-track {
-  background: #f8fafc;
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #FBF7F1; }
+::-webkit-scrollbar-thumb { background: #D4C8B4; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #A89C87; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
 }
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+.hero-rise > * { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero-rise > *:nth-child(2) { animation-delay: 0.08s; }
+.hero-rise > *:nth-child(3) { animation-delay: 0.16s; }
+.hero-rise > *:nth-child(4) { animation-delay: 0.24s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

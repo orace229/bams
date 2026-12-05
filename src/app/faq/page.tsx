@@ -22,7 +22,7 @@ export default function FAQPage() {
         
         {/* En-tête de la page */}
         <div className="text-center max-w-2xl mx-auto space-y-3">
-          <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
+          <span className="text-xs font-bold text-blue-700 bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
             Aide &amp; Informations Claires
           </span>
           <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">

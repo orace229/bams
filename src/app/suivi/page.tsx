@@ -7,7 +7,7 @@ import Link from "next/link";
 
 export const metadata = {
   title: "Suivi de dossier — BAMS Bénin",
-  description: "Suivez l'état d'avancement de votre intervention ou demande de service BAMS grâce à votre numéro de référence BAMS-2026-XXXX.",
+  description: "Suivez l'état d'avancement de votre intervention ou demande de service BAMS grâce à votre numéro de référence BAMS-2026-XXXXXX.",
 };
 
 export default function SuiviPage() {
@@ -22,7 +22,7 @@ export default function SuiviPage() {
         
         {/* En-tête de la page */}
         <div className="text-center max-w-2xl mx-auto space-y-3">
-          <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
+          <span className="text-xs font-bold text-blue-700 bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
             Espace Client BAMS
           </span>
           <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
@@ -61,7 +61,7 @@ export default function SuiviPage() {
             </a>
 
             <a
-              href={`tel:${BAMS_INFO.phone}`}
+              href={`tel:${BAMS_INFO.phoneTel}`}
               className="bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 px-5 rounded-xl text-xs flex items-center justify-center space-x-2 transition-colors border border-slate-700"
             >
               <Phone className="w-4 h-4 text-blue-400" />

@@ -1,36 +1,31 @@
 import { NextResponse } from "next/server";
-import { getRequestByRef } from "@/lib/db";
+import { findForTracking } from "@/lib/requests-store";
+import { getClientIp, rateLimit } from "@/lib/rate-limit";
 
-export async function GET(req: Request) {
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+const NOT_FOUND = "Aucun dossier ne correspond à cette référence et ce numéro de téléphone.";
+
+export async function POST(req: Request) {
+  if (!rateLimit(`tracking:${getClientIp(req)}`, 10, 15 * 60 * 1000)) {
+    return NextResponse.json({ error: "Trop de tentatives. Réessayez dans quelques minutes." }, { status: 429 });
+  }
+
   try {
-    const { searchParams } = new URL(req.url);
-    const ref = searchParams.get("ref");
+    const body = await req.json().catch(() => ({}));
+    const ref = String(body?.ref ?? "").trim().toUpperCase();
+    const phone = String(body?.phone ?? "").trim();
 
-    if (!ref) {
-      return NextResponse.json({ error: "Référence requise" }, { status: 400 });
+    if (!ref || !phone) {
+      return NextResponse.json({ error: "Référence et téléphone requis" }, { status: 400 });
     }
 
-    const record = getRequestByRef(ref.trim().toUpperCase());
+    const record = await findForTracking(ref, phone);
+    if (!record) return NextResponse.json({ found: false, message: NOT_FOUND }, { status: 404 });
 
-    if (!record) {
-      return NextResponse.json(
-        { found: false, message: "Aucun dossier trouvé pour cette référence." },
-        { status: 404 }
-      );
-    }
-
-    return NextResponse.json({
-      found: true,
-      request: {
-        ref_id: record.ref_id,
-        category: record.category,
-        status: record.status,
-        urgency: record.urgency,
-        location: record.location,
-        created_at: record.created_at,
-        admin_notes: record.admin_notes || null,
-      },
-    });
+    // Volontairement sans notes internes ni coordonnées
+    return NextResponse.json({ found: true, request: record });
   } catch (err) {
     console.error("Tracking API Error:", err);
     return NextResponse.json({ error: "Erreur serveur" }, { status: 500 });

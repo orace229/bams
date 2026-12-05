@@ -7,6 +7,7 @@ export const BAMS_INFO = {
   tagline: "Un seul contact. Plusieurs solutions.",
   devise: "Le temps, l'énergie et le confort",
   phone: "+229 01 41 26 33 72",
+  phoneTel: "+2290141263372",
   phoneDisplay: "01 41 26 33 72",
   whatsappPhone: "2290141263372",
   email: "bamsservice01@gmail.com",

@@ -75,7 +75,7 @@ export default function FacilityManagementPage() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent flex items-end p-6 sm:p-8">
             <div className="text-white space-y-1.5 max-w-2xl">
-              <span className="text-[11px] font-black uppercase tracking-wider text-blue-300">
+              <span className="text-[11px] font-black text-blue-300">
                 Devise BAMS : Le temps, l&apos;énergie et le confort
               </span>
               <p className="text-sm sm:text-lg font-bold leading-snug">
@@ -122,7 +122,7 @@ export default function FacilityManagementPage() {
       {/* Section Pour Qui ? avec visuels cibles */}
       <section className="space-y-6 pt-4 border-t border-slate-100">
         <div className="text-left space-y-2">
-          <span className="text-xs font-bold uppercase tracking-widest text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+          <span className="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
             Publics Cibles
           </span>
           <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
@@ -207,7 +207,7 @@ export default function FacilityManagementPage() {
       {/* Les 4 Solutions selon vos besoins */}
       <section className="space-y-8 pt-4 border-t border-slate-100">
         <div className="text-left space-y-2">
-          <span className="text-xs font-bold uppercase tracking-widest text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+          <span className="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
             Notre Catalogue d&apos;Intervention
           </span>
           <h2 className="text-2xl sm:text-4xl font-black text-slate-900">
@@ -227,7 +227,7 @@ export default function FacilityManagementPage() {
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-2xl font-black text-blue-600 font-mono">{sol.number}</span>
-                  <span className="text-[10px] uppercase font-extrabold bg-white border border-slate-200 px-2.5 py-0.5 rounded-full text-slate-600">
+                  <span className="text-[10px] font-extrabold bg-white border border-slate-200 px-2.5 py-0.5 rounded-full text-slate-600">
                     Solution BAMS
                   </span>
                 </div>
@@ -276,7 +276,7 @@ export default function FacilityManagementPage() {
           />
         </div>
         <div className="space-y-2.5">
-          <span className="text-[11px] font-extrabold uppercase tracking-wider text-blue-700 bg-white px-2.5 py-1 rounded-full border border-slate-200 inline-block">
+          <span className="text-[11px] font-extrabold text-blue-700 bg-white px-2.5 py-1 rounded-full border border-slate-200 inline-block">
             Mise en exploitation &amp; Services aux occupants
           </span>
           <h3 className="text-lg sm:text-xl font-black text-slate-900">
@@ -291,7 +291,7 @@ export default function FacilityManagementPage() {
       {/* Comment ça marche ? (La Méthode en 4 étapes) */}
       <section className="p-8 sm:p-10 bg-slate-50 border border-slate-200 rounded-3xl space-y-8">
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="text-xs font-bold uppercase tracking-widest text-blue-700 bg-blue-100/70 px-3 py-1 rounded-full border border-blue-200">
+          <span className="text-xs font-bold text-blue-700 bg-blue-100/70 px-3 py-1 rounded-full border border-blue-200">
             Méthode BAMS
           </span>
           <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
@@ -318,7 +318,7 @@ export default function FacilityManagementPage() {
       {/* Un budget clair, jamais un forfait imposé */}
       <section className="space-y-6 pt-4 border-t border-slate-100">
         <div className="text-left space-y-2">
-          <span className="text-xs font-bold uppercase tracking-widest text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+          <span className="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
             Transparence Tarifaire
           </span>
           <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
@@ -332,7 +332,7 @@ export default function FacilityManagementPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {FACILITY_MANAGEMENT_DATA.budget.elements.map((el, idx) => (
             <div key={idx} className="p-5 bg-white border border-slate-200 rounded-2xl space-y-2 shadow-sm">
-              <span className="text-[10px] font-extrabold uppercase text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
+              <span className="text-[10px] font-extrabold text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
                 Composante {idx + 1}
               </span>
               <h4 className="text-sm font-black text-slate-900">{el.title}</h4>
@@ -345,7 +345,7 @@ export default function FacilityManagementPage() {
       {/* Pourquoi BAMS ? */}
       <section className="space-y-6 pt-4 border-t border-slate-100">
         <div className="text-left space-y-2">
-          <span className="text-xs font-bold uppercase tracking-widest text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+          <span className="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
             Nos Engagements
           </span>
           <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
@@ -369,7 +369,7 @@ export default function FacilityManagementPage() {
       {/* Parlons de votre besoin & Diagnostic Call Center */}
       <div className="bg-slate-900 text-white rounded-3xl p-8 sm:p-12 space-y-6 shadow-xl">
         <div className="space-y-3 max-w-2xl">
-          <span className="text-[11px] uppercase font-bold text-blue-400 bg-blue-900/60 px-3 py-1 rounded-full border border-blue-700">
+          <span className="text-[11px] font-bold text-blue-400 bg-blue-900/60 px-3 py-1 rounded-full border border-blue-700">
             Diagnostic Personnalisé
           </span>
           <h3 className="text-2xl sm:text-4xl font-black">Parlons de votre besoin</h3>
@@ -383,7 +383,7 @@ export default function FacilityManagementPage() {
 
         <div className="flex flex-wrap items-center gap-4 pt-2">
           <a
-            href={`tel:${BAMS_INFO.phone}`}
+            href={`tel:${BAMS_INFO.phoneTel}`}
             className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-7 py-3.5 rounded-xl text-xs sm:text-sm transition-colors shadow-lg flex items-center space-x-2"
           >
             <PhoneCall className="w-4 h-4" />

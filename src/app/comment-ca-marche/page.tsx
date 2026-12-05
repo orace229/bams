@@ -15,7 +15,7 @@ export default function CommentCaMarchePage() {
       
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
-        <span className="text-xs font-bold uppercase tracking-widest text-blue-700 bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
+        <span className="text-xs font-bold text-blue-700 bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
           Notre Méthode de Travail
         </span>
         <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
@@ -72,7 +72,7 @@ export default function CommentCaMarchePage() {
             Vous arrivez sur la plateforme ou contactez directement notre Call Center au <strong>{BAMS_INFO.phoneDisplay}</strong>. Vous formulez votre demande en sélectionnant l&apos;offre concernée (Conciergerie &amp; Assistance, Facility Management ou Planification Événementielle), le niveau d&apos;urgence et votre localisation.
           </p>
           <div className="p-4 bg-white border border-slate-200 rounded-2xl text-xs text-slate-700">
-            <strong>Résultat immédiat :</strong> Vous recevez un numéro de dossier unique (ex: <code>REF: BAMS-2026-XXXX</code>) confirmant la prise en charge immédiate.
+            <strong>Résultat immédiat :</strong> Vous recevez un numéro de dossier unique (ex: <code>REF: BAMS-2026-XXXXXX</code>) confirmant la prise en charge immédiate.
           </div>
         </div>
 
@@ -117,7 +117,7 @@ export default function CommentCaMarchePage() {
       {/* Focus Facility Management Method */}
       <section className="p-6 sm:p-10 bg-blue-50/60 border border-blue-200 rounded-3xl space-y-6">
         <div className="space-y-2">
-          <span className="text-xs font-bold uppercase tracking-widest text-blue-700 bg-white px-3 py-1 rounded-full border border-blue-200">
+          <span className="text-xs font-bold text-blue-700 bg-white px-3 py-1 rounded-full border border-blue-200">
             Méthode Facility Management
           </span>
           <h3 className="text-xl sm:text-2xl font-black text-slate-900">
@@ -144,7 +144,7 @@ export default function CommentCaMarchePage() {
       {/* Un budget clair, jamais un forfait imposé */}
       <section className="space-y-6">
         <div className="space-y-2">
-          <span className="text-xs font-bold uppercase tracking-widest text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+          <span className="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
             Modèle Économique Transparent
           </span>
           <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
@@ -171,7 +171,7 @@ export default function CommentCaMarchePage() {
       {/* Contact Call Center Direct */}
       <div className="bg-slate-900 text-white rounded-3xl p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
         <div className="space-y-2 text-center sm:text-left">
-          <span className="text-xs font-bold text-blue-400 uppercase tracking-widest">
+          <span className="text-xs font-bold text-blue-400">
             Prise en charge personnalisée
           </span>
           <h3 className="text-xl sm:text-2xl font-bold">Prêt à confier votre cadre à BAMS ?</h3>

@@ -56,7 +56,7 @@ export function FAQSection() {
   return (
     <section id="faq" className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto bg-white">
       <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12 space-y-3">
-        <span className="text-xs font-bold uppercase tracking-widest text-blue-700 bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
+        <span className="text-xs font-bold text-blue-700 bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
           FAQ &amp; Réponses Claires
         </span>
         <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
@@ -117,7 +117,7 @@ export function FAQSection() {
         </div>
         <div className="flex items-center space-x-2.5 shrink-0">
           <a
-            href={`tel:${BAMS_INFO.phone}`}
+            href={`tel:${BAMS_INFO.phoneTel}`}
             className="flex items-center space-x-1.5 bg-slate-900 hover:bg-black text-white px-4 py-2.5 rounded-xl font-bold text-xs transition-colors"
           >
             <PhoneCall className="w-3.5 h-3.5 text-blue-400" />

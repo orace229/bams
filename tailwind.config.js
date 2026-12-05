@@ -1,4 +1,17 @@
 /** @type {import('tailwindcss').Config} */
+
+// Bleu BAMS (tiré du logo) : 600 = bleu du cercle, 900/950 = bleu nuit pour les grandes surfaces sombres
+const brandBlue = {
+  50: '#EFF3FE', 100: '#DDE6FC', 200: '#BDCDF8', 300: '#92ABF1', 400: '#5F82E6',
+  500: '#3B62DA', 600: '#1B4BD1', 700: '#1639A6', 800: '#14307F', 900: '#14224F', 950: '#0D1636',
+};
+
+// Neutres chauds (remplacent le gris froid de Tailwind sur tout le site) : 50 = ivoire, 900 = brun encre
+const warmNeutral = {
+  50: '#FBF7F1', 100: '#F4EEE4', 200: '#E8DFD0', 300: '#D4C8B4', 400: '#A89C87',
+  500: '#7B705F', 600: '#5C5346', 700: '#443C32', 800: '#2E2822', 900: '#231D17', 950: '#15110D',
+};
+
 module.exports = {
   darkMode: ["class"],
   content: [
@@ -9,51 +22,25 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        bams: {
-          50: '#eff6ff',
-          100: '#dbeafe',
-          200: '#bfdbfe',
-          300: '#93c5fd',
-          400: '#60a5fa',
-          500: '#3b82f6',
-          600: '#2563eb', // Royal Blue matching the official BAMS logo
-          700: '#1d4ed8',
-          800: '#1e40af',
-          900: '#1e3a8a',
-          950: '#0f172a',
-        },
+        blue: brandBlue,
+        bams: brandBlue,
+        slate: warmNeutral,
         bamsRed: {
-          50: '#fef2f2',
-          100: '#fee2e2',
-          400: '#f87171',
-          500: '#ef4444',
-          600: '#dc2626', // Falcon Red from official BAMS logo
-          700: '#b91c1c',
-          800: '#991b1b',
+          50: '#FEF2F1', 100: '#FDE2E0', 400: '#EF6B67', 500: '#E24340',
+          600: '#CF2E2E', // Rouge du faucon
+          700: '#AD2323', 800: '#8C1D1D',
         },
-        amberGold: {
-          400: '#fbbf24',
-          500: '#f59e0b',
-          600: '#d97706',
-        }
+        sand: { 100: '#F4EEE4', 200: '#E8DFD0', 300: '#D9CBB3' },
+        gold: { 400: '#D9A441', 500: '#C8923A', 600: '#A8761F' },
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+        sans: ['var(--font-body)', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'sans-serif'],
+        display: ['var(--font-display)', 'var(--font-body)', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        'glow': '0 0 25px -5px rgba(37, 99, 235, 0.3)',
-        'glow-red': '0 0 25px -5px rgba(220, 38, 38, 0.3)',
-        'card-hover': '0 20px 30px -10px rgba(0, 0, 0, 0.08)',
+        'soft': '0 18px 40px -20px rgba(20, 34, 79, 0.28)',
+        'card-hover': '0 24px 48px -24px rgba(20, 34, 79, 0.35)',
       },
-      keyframes: {
-        'pulse-subtle': {
-          '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '0.8' },
-        }
-      },
-      animation: {
-        'pulse-subtle': 'pulse-subtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-      }
     },
   },
   plugins: [],

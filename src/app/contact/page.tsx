@@ -19,7 +19,7 @@ export default function ContactPage() {
       
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
-        <span className="text-xs font-bold uppercase tracking-widest text-blue-700 bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
+        <span className="text-xs font-bold text-blue-700 bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
           Ligne Directe BAMS
         </span>
         <h1 className="text-3xl sm:text-5xl font-black text-slate-900">
@@ -44,7 +44,7 @@ export default function ContactPage() {
           </div>
           <p className="text-xl font-black text-slate-900">{BAMS_INFO.phoneDisplay}</p>
           <a
-            href={`tel:${BAMS_INFO.phone}`}
+            href={`tel:${BAMS_INFO.phoneTel}`}
             className="inline-block w-full py-3 bg-slate-900 hover:bg-black text-white font-bold rounded-xl text-xs transition-colors"
           >
             Composer le numéro

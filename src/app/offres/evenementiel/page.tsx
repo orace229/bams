@@ -51,7 +51,7 @@ export default function EvenementielPage() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent flex items-end p-6">
             <div className="text-white space-y-1">
-              <span className="text-[10px] uppercase font-bold text-blue-300 tracking-wider">Coordination &amp; Régie Générale</span>
+              <span className="text-[10px] font-bold text-blue-300 tracking-wider">Coordination &amp; Régie Générale</span>
               <p className="text-sm sm:text-base font-bold">Un régisseur dédié le jour J pour une tranquillité totale.</p>
             </div>
           </div>
@@ -90,7 +90,7 @@ export default function EvenementielPage() {
       {/* Detailed Services list */}
       <div className="space-y-8">
         <div className="space-y-1">
-          <span className="text-xs font-bold uppercase tracking-widest text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+          <span className="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
             Prestations
           </span>
           <h2 className="text-2xl sm:text-3xl font-black text-slate-900">

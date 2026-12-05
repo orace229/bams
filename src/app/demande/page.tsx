@@ -59,7 +59,7 @@ export default async function DemandePage({
                 />
               </div>
               <div className="p-5 space-y-3">
-                <div className="flex items-center space-x-2 text-blue-700 font-bold text-xs uppercase tracking-wider">
+                <div className="flex items-center space-x-2 text-blue-700 font-bold text-xs">
                   <CheckCircle2 className="w-4 h-4 text-blue-600" />
                   <span>Présence réelle sur le terrain</span>
                 </div>
@@ -71,7 +71,7 @@ export default async function DemandePage({
 
             {/* Carte de contact instantané */}
             <div className="bg-slate-900 text-white rounded-3xl p-6 space-y-4 shadow-md">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-blue-400">
+              <span className="text-[11px] font-bold text-blue-400">
                 Vous préférez un contact direct ?
               </span>
               <p className="text-xs text-slate-300 leading-relaxed">
@@ -89,7 +89,7 @@ export default async function DemandePage({
                 </a>
 
                 <a
-                  href={`tel:${BAMS_INFO.phone}`}
+                  href={`tel:${BAMS_INFO.phoneTel}`}
                   className="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center space-x-2 transition-colors border border-slate-700"
                 >
                   <Phone className="w-4 h-4 text-blue-400" />

@@ -26,19 +26,21 @@ import {
   X,
   FileText
 } from "lucide-react";
-import { StoredRequest } from "@/lib/requests-store";
-import { buildWhatsAppUrl } from "@/lib/utils";
+import type { StoredRequest } from "@/lib/types";
 
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   
   // Login Form States
-  const [email, setEmail] = useState<string>("oraceattinmawassonou@gmailcom");
-  const [password, setPassword] = useState<string>("@Bepc17demoyenne.");
+  const [email, setEmail] = useState<string>("");
+  const [password, setPassword] = useState<string>("");
   const [loginError, setLoginError] = useState<string>("");
   const [isSubmittingLogin, setIsSubmittingLogin] = useState<boolean>(false);
   const [showPassword, setShowPassword] = useState<boolean>(false);
+  const [adminEmail, setAdminEmail] = useState<string>("");
+  const [notesDraft, setNotesDraft] = useState<string>("");
+  const [savingNotes, setSavingNotes] = useState<boolean>(false);
 
   // Dashboard States
   const [requests, setRequests] = useState<StoredRequest[]>([]);
@@ -57,12 +59,19 @@ export default function AdminPage() {
 
   // Check auth session on mount
   useEffect(() => {
-    const savedAuth = localStorage.getItem("bams_admin_authenticated");
-    if (savedAuth === "true") {
-      setIsAuthenticated(true);
-      fetchRequests();
-    }
-    setIsLoading(false);
+    // La session est vérifiée par le serveur (cookie httpOnly signé), jamais côté navigateur
+    (async () => {
+      try {
+        const res = await fetch("/api/admin/auth");
+        if (res.ok) {
+          const data = await res.json();
+          setAdminEmail(data.email || "");
+          setIsAuthenticated(true);
+          fetchRequests();
+        }
+      } catch {}
+      setIsLoading(false);
+    })();
   }, []);
 
   // Filter effect
@@ -100,6 +109,10 @@ export default function AdminPage() {
     setIsFetchingRequests(true);
     try {
       const res = await fetch("/api/admin/requests");
+      if (res.status === 401) {
+        setIsAuthenticated(false);
+        return;
+      }
       const data = await res.json();
       if (data.requests) {
         setRequests(data.requests);
@@ -126,8 +139,9 @@ export default function AdminPage() {
       const data = await res.json();
 
       if (res.ok && data.success) {
+        setAdminEmail(data.email || email);
+        setPassword("");
         setIsAuthenticated(true);
-        localStorage.setItem("bams_admin_authenticated", "true");
         fetchRequests();
       } else {
         setLoginError(data.error || "Email ou mot de passe incorrect");
@@ -143,7 +157,6 @@ export default function AdminPage() {
     try {
       await fetch("/api/admin/auth", { method: "DELETE" });
     } catch (e) {}
-    localStorage.removeItem("bams_admin_authenticated");
     setIsAuthenticated(false);
     setRequests([]);
   };
@@ -158,14 +171,41 @@ export default function AdminPage() {
     }
 
     try {
-      await fetch("/api/admin/requests", {
+      const res = await fetch("/api/admin/requests", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ref_id, status: newStatus }),
       });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
     } catch (err) {
       console.error("Failed to update status on server:", err);
       fetchRequests();
+    }
+  };
+
+  const openRequest = (req: StoredRequest) => {
+    setSelectedRequest(req);
+    setNotesDraft(req.admin_notes || "");
+  };
+
+  const saveNotes = async () => {
+    if (!selectedRequest) return;
+    setSavingNotes(true);
+    try {
+      const res = await fetch("/api/admin/requests", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ref_id: selectedRequest.ref_id, notes: notesDraft }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setRequests((prev) =>
+        prev.map((r) => (r.ref_id === selectedRequest.ref_id ? { ...r, admin_notes: notesDraft } : r))
+      );
+      setSelectedRequest({ ...selectedRequest, admin_notes: notesDraft });
+    } catch {
+      alert("Impossible d'enregistrer la note. Réessayez.");
+    } finally {
+      setSavingNotes(false);
     }
   };
 
@@ -324,11 +364,12 @@ export default function AdminPage() {
                   <Mail className="w-4 h-4" />
                 </div>
                 <input
-                  type="text"
+                  type="email"
                   required
+                  autoComplete="username"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="oraceattinmawassonou@gmailcom"
+                  placeholder="email@exemple.com"
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-3 text-sm text-slate-900 outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition-all font-medium"
                 />
               </div>
@@ -345,6 +386,7 @@ export default function AdminPage() {
                 <input
                   type={showPassword ? "text" : "password"}
                   required
+                  autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••••••••••"
@@ -420,7 +462,7 @@ export default function AdminPage() {
             <div className="hidden sm:flex items-center space-x-2 bg-slate-800 px-3 py-1.5 rounded-full border border-slate-700 text-xs">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               <span className="text-slate-300 font-medium">Connecté :</span>
-              <span className="font-bold text-white">oraceattinmawassonou@gmail.com</span>
+              <span className="font-bold text-white">{adminEmail}</span>
             </div>
 
             <button
@@ -577,9 +619,9 @@ export default function AdminPage() {
               <Shield className="w-7 h-7" />
             </div>
             <div className="space-y-1">
-              <h3 className="text-lg font-black text-slate-800">Base de données réelle active (0 fausse donnée)</h3>
+              <h3 className="text-lg font-black text-slate-800">Aucune demande pour le moment</h3>
               <p className="text-xs text-slate-500 max-w-md mx-auto">
-                Toutes les données simulées ont été supprimées. La base de données SQL enregistrera en direct les vraies demandes soumises par les clients.
+                Les demandes envoyées depuis le formulaire public apparaîtront ici en temps réel.
               </p>
             </div>
             <div className="pt-2">
@@ -717,7 +759,7 @@ export default function AdminPage() {
                         </div>
 
                         <button
-                          onClick={() => setSelectedRequest(req)}
+                          onClick={() => openRequest(req)}
                           className="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center space-x-1"
                         >
                           <Eye className="w-3.5 h-3.5" />
@@ -788,12 +830,24 @@ export default function AdminPage() {
                 </p>
               </div>
 
-              {selectedRequest.admin_notes && (
-                <div className="bg-blue-50 border border-blue-200 p-3 rounded-xl space-y-1">
-                  <span className="font-bold text-blue-900 uppercase text-[10px] block">Notes Internes BAMS</span>
-                  <p className="text-blue-800">{selectedRequest.admin_notes}</p>
-                </div>
-              )}
+              <div className="bg-blue-50 border border-blue-200 p-3 rounded-xl space-y-2">
+                <span className="font-bold text-blue-900 uppercase text-[10px] block">Notes internes BAMS</span>
+                <textarea
+                  value={notesDraft}
+                  onChange={(e) => setNotesDraft(e.target.value)}
+                  rows={4}
+                  maxLength={5000}
+                  placeholder="Prestataire assigné, point d'avancement, rappel client..."
+                  className="w-full bg-white border border-blue-200 rounded-lg p-2 text-xs text-slate-800 outline-none focus:ring-2 focus:ring-blue-600"
+                />
+                <button
+                  onClick={saveNotes}
+                  disabled={savingNotes || notesDraft === (selectedRequest.admin_notes || "")}
+                  className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-xs disabled:opacity-40"
+                >
+                  {savingNotes ? "Enregistrement..." : "Enregistrer la note"}
+                </button>
+              </div>
             </div>
 
             <div className="pt-3 border-t border-slate-100 flex items-center justify-end space-x-2">

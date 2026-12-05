@@ -29,7 +29,7 @@ export default function OffresPage() {
       
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
-        <span className="text-xs font-bold uppercase tracking-widest text-blue-700 bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
+        <span className="text-xs font-bold text-blue-700 bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
           Catalogue des Solutions BAMS
         </span>
         <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
@@ -56,7 +56,7 @@ export default function OffresPage() {
                 className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
                 sizes="(max-width: 1024px) 100vw, 33vw"
               />
-              <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/40 text-[10px] font-black uppercase tracking-wider text-blue-700">
+              <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/40 text-[10px] font-black text-blue-700">
                 {offer.badge}
               </div>
             </div>
